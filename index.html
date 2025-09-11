@@ -1,112 +1,275 @@
 <!DOCTYPE html>
 <html lang="it">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-  <!-- <meta name="viewport" content="width=device-width, initial-scale=1.0"> -->
-  <title>Matrimonio di Max & Kiki</title>
-  <link rel="stylesheet" href="style/style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio - Marco Cautero</title>
+    <link rel="stylesheet" href="style/style.css">
+    <script src="src/script.js"></script>
 </head>
 <body>
-  <header>
-    <h1>Max 💘 Kiki</h1>
-    <p>15 Giugno 2025 - Wedding day 💍</p>
-  </header>
+    <!-- Header -->       
+    <header>
+      <div class="branding">
+        <img class="profile-pic" src="img/foto_profilo.jpg" alt="Foto Profilo" >
+        <div>
+          <h1>Marco Cautero</h1>
+          <p>R&D - Firmware Engineer</p>
+        </div>
+      </div>
+      <nav>
+        <ul>
+          <li><a href="#about">About me</a></li>
+          <li><a href="#experience">Portfolio</a></li>
+          <li><a href="#pubblications">Pubblications</a></li>
+          <li><a href="#contact">Contacts</a></li>
+        </ul>
+      </nav>
+    </header>
+ 
+    <!-- Sezione "Chi sono" -->
+    <section id="about">
+        <h2>About me</h2>
+        <img class="profile-pic" src="img/foto_profilo.jpg" alt="Foto Profilo" >
+        <p>
+          <div>
+            My research focuses on advanced detectors and sensors for particle physics. As an electronic engineer, <br>
+            I specialize in the electrical modeling and characterization of various sensors with the goal of improving measurement quality. <br>
+            Additionally, I have expertise in designing front-end hardware, software, and, in particular, firmware for real-time processing on FPGA.<br>
+          </div>
+          
+          <div>
+          During my time at Elettra Sincrotrone Trieste, I contributed to the development of readout electronics <br>
+          for time-resolved setups and coincidence measurements, utilizing state-of-the-art TDCs, a range of SPM systems, and other projects. <br>
+          More recently, I have been involved in the readout of frequency-multiplexed MEMS bolometer arrays for imaging in the THz range.<br>
+          </div>
+          <div>
+          Technical Summary:<br>
+          - In-depth knowledge of digital architectures, design tools (Quartus, Vivado), and Hardware Description Languages (Verilog, VHDL) for FPGA, SoC FPGA, and CPLD firmware development.<br>
+          - Expertise in measurement automation and verification, including instrument communication protocols, driver development, and GUI design.<br>
+          - Proficient in programming languages for data analysis, digital design simulations, and interaction with experimental setups (LabVIEW, MATLAB, Python, ImageJ). Good knowledge of additional languages (C, C++, Java, etc.).<br>
+          - Skilled in using Altium Designer Suite for designing electronic circuits.<br>
+          - Basic knowledge of circuit and TCAD simulation programs (LTspice, Sentaurus) and 3D CAD software for 3D printing and basic vacuum instrumentation.<br>
+          </div>
+          <div>
+          Other Skills:<br>
+          - Experience with digital media software for photo/video editing and rendering (Photoshop, Illustrator, Premiere, Blender).<br>
+          - Proficient with music production programs and Digital Audio Workstations for sound/music editing (Logic Pro, Ableton Live, etc.).<br>
+          </div>
+        </p>
+    </section>
 
-  <div class="h-divider">
-  </div>
+    <!-- Work experiences -->
+    <section id="experience">
+        <h2>Experiences</h2>
+        <div class="experience-item">
+            <h3>Postdoctoral Researcher</h3>
+            <p><strong>Elettra Sincrotrone Trieste</strong> – Apr 2024 / Present</p>
+            <!-- <p>Descrizione delle attività svolte e competenze acquisite.</p> -->
+        </div>
+        <div class="experience-item">
+            <h3>Researcher PHD Student</h3>
+            <p><strong>Elettra Sincrotrone Trieste</strong> – Nov 2020 / Jan 2024 - 3 years 3 months</p>
+            <!-- <p>Descrizione delle attività svolte e competenze acquisite.</p> -->
+        </div>
+    <!-- </section> -->
 
-  <ul id="menu">
-    <li><a href="#storia">Storia</a></li>
-    <li><a href="#myCross">Cruciverba</a></li>
-    <li><a href="#eventInfo">Info giornata</a></li>
-  </ul>
+    <!-- Projects -->
+    <!-- <section id="projects"> -->
+        <h2>Main Projects</h2>
+        <div class="project">
+          <!-- <img src="img/progetto1.jpg" alt="Screenshot progetto 1"> -->
+          <h3>Time-to-Digital converters for coincidence measurements</h3>
+          <p>Contact me or look at my pubblications for more info about this project.</p>
+        </div>
+        <div class="project">
+          <!-- <img src="img/progetto2.jpg" alt="Screenshot progetto 2"> -->
+          <h3>Fast SPM acquisition techniques</h3>
+          <p>Contact me or look at my pubblications for more info about this project.</p>
+        </div>
+        <div class="project">
+          <!-- <img src="img/progetto2.jpg" alt="Screenshot progetto 2"> -->
+          <h3>Digital low-level Radio Frequency controller for Elettra 2.0</h3>
+          <p>Contact me or look at my pubblications for more info about this project.</p>
+        </div>
+        <div class="project">
+          <!-- <img src="img/progetto2.jpg" alt="Screenshot progetto 2"> -->
+          <h3>Advanced setups for Elettra 2.0</h3>
+          <p>Contact me or look at my pubblications for more info about this project.</p>
 
-  <div class="h-divider">
-    <div class="shadow"></div>
-  </div>
+        </div>
+        <div class="project">
+          <!-- <img src="img/progetto2.jpg" alt="Screenshot progetto 2"> -->
+          <h3>Frequency multiplexed array of MEMS for room temperature terahertz detection</h3>
+          <p>Contact me or look at my pubblications for more info about this project.</p>
+        </div>
+    </section>
 
-  <div class="gif-container">
-    <img src="img/animazione.gif" alt="GIF romantica">
-  </div>
+    <!-- Pubblications -->
+    <section id="pubblications">
+      <h2>Pubblications</h2>
+        <div class="publication">
+          <h3 class="pub-title">First in-Vacuum In Situ X-AFM/XRF/STXM Soft X-Rays Combination Measurements and Characterization</h3>
+          <p class="pub-date">X Ray Spectrometry - 2024/12/12</p>
+          <p class="pub-abstract">
+            This manuscript details the advancements in developing a unique multimodal imaging setup, specifically the integration of X-AFM on a synchrotron beamline that currently combines STXM and XRF. This triplet configuration operates within the soft x-ray regime (less than 2.5 keV) and necessitates high vacuum instrumentation, targeting sub-micrometric applications with nanometric precision. Building on a previously successful prototype, the paper presents the current setup, the challenges encountered, and the solutions implemented. Additionally, it highlights significant custom developments in specialized electronics that enabled practical utilization of the new instrument. In particular, multiple samples, including asbestos fibers from a broader high-impact research project, were measured and characterized in situ for the first time. The overall performance is critically evaluated through an ex-situ comparison with a commercial single-modality AFM system. Finally, the manuscript discusses the roadmap for future advancements in related instrumentation, methods, and applications.
+          </p>
+          <button class="read-more">Read more</button>
+      </div>
+      <div class="publication">
+          <h3 class="pub-title">Highly dispersive multiplexed micromechanical device array for spatially resolved sensing and actuation</h3>
+          <p class="pub-date">Microsystems and Nanoengineering - 2024/11/26</p>
+          <p class="pub-abstract">
+            The powerful resource of parallelizing simple devices for realizing and enhancing complex operations comes with the drawback of multiple connections for addressing and controlling the individual elements. Here we report on a technological platform where several mechanical resonators can be individually probed and electrically actuated by using dispersive multiplexing within a single electrical channel. We demonstrate room temperature control of the individual device vibrational motion and spatially-resolved readouts. As the single elements have proven to be excellent bolometers and individual nodes for reservoir computing, our platform can be directly employed for single-channel addressing of multiple devices, with immediate applications for far-infrared cameras, spatial light modulators and recurrent neural networks operating at room temperature.
+          </p>
+          <button class="read-more">Read more</button>
+      </div>  
+      <div class="publication">
+          <h3 class="pub-title">FPGA Readout for Frequency-Multiplexed Array of Micromechanical Resonators for Sub-Terahertz Imaging</h3>
+          <p class="pub-date">Sensors - 2024/09/21</p>
+          <p class="pub-abstract">
+            Field programmable gate arrays (FPGAs) have not only enhanced traditional sensing methods, such as pixel detection (CCD and CMOS), but also enabled the development of innovative approaches with significant potential for particle detection. This is particularly relevant in terahertz (THz) ray detection, where microbolometer-based focal plane arrays (FPAs) using microelectromechanical (MEMS) resonators are among the most promising solutions. Designing high-performance, high-pixel-density sensors is challenging without FPGAs, which are crucial for deterministic parallel processing, fast ADC/DAC control, and handling large data throughput. This paper presents a MEMS-resonator detector, fully managed via an FPGA, capable of controlling pixel excitation and tracking resonance-frequency shifts due to radiation using parallel digital lock-in amplifiers. The innovative FPGA architecture, based on a lock-in matrix, enhances the open-loop readout technique by a factor of 32. Measurements were performed on a frequency-multiplexed, 256-pixel sensor designed for imaging applications.
+          </p>
+          <button class="read-more">Read more</button>
+      </div>  
+      <div class="publication">
+          <h3 class="pub-title">Design of an FPGA-Based Controller for Fast Scanning Probe Microscopy</h3>
+          <p class="pub-date">Sensors - 2024/11/26</p>
+          <p class="pub-abstract">
+            Atomic-scale imaging using scanning probe microscopy is a pivotal method for investigating the morphology and physico-chemical properties of nanostructured surfaces. Time resolution represents a significant limitation of this technique, as typical image acquisition times are on the order of several seconds or even a few minutes, while dynamic processes—such as surface restructuring or particle sintering, to be observed upon external stimuli such as changes in gas atmosphere or electrochemical potential—often occur within timescales shorter than a second. In this article, we present a fully redesigned field programmable gate array (FPGA)-based instrument that can be integrated into most commercially available standard scanning probe microscopes. This instrument not only significantly accelerates the acquisition of atomic-scale images by orders of magnitude but also enables the tracking of moving features such as adatoms, vacancies, or clusters across the surface (“atom tracking”) due to the parallel execution of sophisticated control and acquisition algorithms and the fast exchange of data with an external processor. Each of these measurement modes requires a complex series of operations within the FPGA that are explained in detail.  
+          </p>
+          <button class="read-more">Read more</button>
+      </div>
+      <div class="publication">
+          <h3 class="pub-title">High Spatial Resolution Detector System Based on Reconfigurable Dual-FPGA Approach for Coincidence Measurements</h3>
+          <p class="pub-date">Sensors - 2024/08/13</p>
+          <p class="pub-abstract">
+            Time-resolved spectroscopic and electron-ion coincidence techniques are essential to study dynamic processes in materials or chemical compounds. For this type of analysis, it is necessary to have detectors capable of providing, in addition to image-related information, the time of arrival for each individual detected particle (“x, y, time”). The electronics capable of handling such sensors must meet requirements achievable only with time-to-digital converters (TDC) with a resolution on the order of tens of picoseconds and the use of a field-programmable gate array (FPGA) to manage data acquisition and transmission. This study introduces the design and implementation of an innovative TDC based on two FPGAs working symbiotically with different tasks: the first (AMD/Xilinx Artix® 7) directly implements a TDC, aiming for a temporal precision of 12 picoseconds, while the second (Intel Cyclone® 10) manages the acquisition and connectivity with the external world. The TDC has been optimized to operate on eight channels (+ sync) simultaneously but is potentially extendable to a greater number of channels, making it particularly suitable for coincidence measurements where it is necessary to temporally correlate multiple pieces of information from various measurement systems.
+          </p>
+          <button class="read-more">Read more</button>
+      </div>  
+      <div class="publication">
+          <h3 class="pub-title">Propagation of synchrotron radiation through double microchannel plate device: Comparison of experimental data and wave-approach simulation</h3>
+          <p class="pub-date">Nuclear Instruments and Methods in Physics Research Section A - 2024/02</p>
+          <p class="pub-abstract">
+            Since third-generation synchrotron radiation facilities are highly brilliant sources, the scattering of a partially coherent beam gives rise to strong interference effects. We present and discuss in this contribution the comparison of simulated and experimental diffraction patterns collected with an optical device made by two identical flat Micro Channel Plates (MCPs) illuminated by synchrotron radiation at different energies. The experimental patterns clearly show the increase of the density of the main peak with respect to those collected with a single flat MCP. Data demonstrate that the use of a device based on two MCPs is an ideal optical system to condense the primary radiation in a narrow intense central peak.
+          </p>
+          <button class="read-more">Read more</button>
+      </div>  
 
-  <div class="description" id="storia">
-  <!-- Sei stato furbo e hai trovato comunque le definizioni...  -->
-    <!-- FUCILE, CALMO, PALCO, PUPA, CALCIO, ALCOOL, FILM, GHIBLI, CIN -->
-    <p>Chiara e Massimiliano si sono conosciuti nel 2020 ad una festa (si erano visti anche in precedenza ma lei lo aveva brutalmente ignorato).
-      Subito conquistato dalla grande abilità della ragazza nel calciobalilla, Max si fa coraggio e riesce a farsi invitare a casa sua.
-      Nonostante al suo arrivo il padre di lei tenesse in braccio un ___ (3o), Max riesce a stare ___ (7o) e a non darsela a gambe levate.
-    </p>
-    <p>Da quel giorno i due giovani cominciano timidamente a conoscersi: lei farmacista amante dei divani, lui ragazzo eclettico. 
-      Lei comincia a seguirlo nelle sue avventure da chitarrista con i Tra ___ (6o), lui si affeziona sempre di più
-      al gatto di lei, ___ (1v) (soprannome). Da subito si scopre anche che purtroppo a Max piace il ___ (5v), ma per questo Kiki 
-      è disposta a chiudere un occhio.
-    </p>
-    <p>
-      Il giorno in cui scopre che Kiki è amante di videogiochi e di ___ (2v), in particolare quelli dello studio ___ (9o),
-      Max decide di compiere il grande passo e, ad un'innocua cena (forse aiutato da un po'di ___(3v)), le chiede la mano. 
-      Il resto è storia. E allora in alto i calici, un ___(8v), viva gli sposi!
-    </p>
-    <p>E tu quanto conosci la storia di Kiki e Max? Sei in grado di risolvere il cruciverba?</p>
-  </div>
+      <div class="publication">
+          <h3 class="pub-title">Comprehensive survey of VUV induced dissociative photoionization of aniline: Role of H migration assisted isomerization</h3>
+          <p class="pub-date"> - 2024/11/26</p>
+          <p class="pub-abstract">
+            The powerful resource of parallelizing simple devices for realizing and enhancing complex operations comes with the drawback of multiple connections for addressing and controlling the individual elements. Here we report on a technological platform where several mechanical resonators can be individually probed and electrically actuated by using dispersive multiplexing within a single electrical channel. We demonstrate room temperature control of the individual device vibrational motion and spatially-resolved readouts. As the single elements have proven to be excellent bolometers and individual nodes for reservoir computing, our platform can be directly employed for single-channel addressing of multiple devices, with immediate applications for far-infrared cameras, spatial light modulators and recurrent neural networks operating at room temperature.
+          </p>
+          <button class="read-more">Read more</button>
+      </div>
+      <div class="publication">
+          <h3 class="pub-title">In search of universalities in the dissociative photoionization of PANHs via isomerizations</h3>
+          <p class="pub-date">2024/11/26</p>
+          <p class="pub-abstract">
+            The powerful resource of parallelizing simple devices for realizing and enhancing complex operations comes with the drawback of multiple connections for addressing and controlling the individual elements. Here we report on a technological platform where several mechanical resonators can be individually probed and electrically actuated by using dispersive multiplexing within a single electrical channel. We demonstrate room temperature control of the individual device vibrational motion and spatially-resolved readouts. As the single elements have proven to be excellent bolometers and individual nodes for reservoir computing, our platform can be directly employed for single-channel addressing of multiple devices, with immediate applications for far-infrared cameras, spatial light modulators and recurrent neural networks operating at room temperature.
+          </p>
+          <button class="read-more">Read more</button>
+      </div>
+      <div class="publication">
+          <h3 class="pub-title">Characterization in the extreme ultraviolet (XUV) domain of microchannel plate based device using synchrotron radiation</h3>
+          <p class="pub-date">2024/11/26</p>
+          <p class="pub-abstract">
+            The powerful resource of parallelizing simple devices for realizing and enhancing complex operations comes with the drawback of multiple connections for addressing and controlling the individual elements. Here we report on a technological platform where several mechanical resonators can be individually probed and electrically actuated by using dispersive multiplexing within a single electrical channel. We demonstrate room temperature control of the individual device vibrational motion and spatially-resolved readouts. As the single elements have proven to be excellent bolometers and individual nodes for reservoir computing, our platform can be directly employed for single-channel addressing of multiple devices, with immediate applications for far-infrared cameras, spatial light modulators and recurrent neural networks operating at room temperature.
+          </p>
+          <button class="read-more">Read more</button>
+      </div>  
+      <div class="publication">
+          <h3 class="pub-title">Experimental Characterization of Separate Absorption–Multiplication GaAs Staircase Avalanche Photodiodes under Continuous Laser Light Reveals Periodic Oscillations at High Gains</h3>
+          <p class="pub-date">2024/11/26</p>
+          <p class="pub-abstract">
+            The powerful resource of parallelizing simple devices for realizing and enhancing complex operations comes with the drawback of multiple connections for addressing and controlling the individual elements. Here we report on a technological platform where several mechanical resonators can be individually probed and electrically actuated by using dispersive multiplexing within a single electrical channel. We demonstrate room temperature control of the individual device vibrational motion and spatially-resolved readouts. As the single elements have proven to be excellent bolometers and individual nodes for reservoir computing, our platform can be directly employed for single-channel addressing of multiple devices, with immediate applications for far-infrared cameras, spatial light modulators and recurrent neural networks operating at room temperature.
+          </p>
+          <button class="read-more">Read more</button>
+      </div>  
 
-  <div class="h-divider">
-    <div class="shadow"></div>
-    <div class="text"><i>Wedding</i></div>
-  </div>
+      
+      <div class="publication">
+          <h3 class="pub-title">Study of gain, noise, and collection efficiency of GaAs SAM-APDs single pixel</h3>
+          <p class="pub-date">2024/11/26</p>
+          <p class="pub-abstract">
+            The powerful resource of parallelizing simple devices for realizing and enhancing complex operations comes with the drawback of multiple connections for addressing and controlling the individual elements. Here we report on a technological platform where several mechanical resonators can be individually probed and electrically actuated by using dispersive multiplexing within a single electrical channel. We demonstrate room temperature control of the individual device vibrational motion and spatially-resolved readouts. As the single elements have proven to be excellent bolometers and individual nodes for reservoir computing, our platform can be directly employed for single-channel addressing of multiple devices, with immediate applications for far-infrared cameras, spatial light modulators and recurrent neural networks operating at room temperature.
+          </p>
+          <button class="read-more">Read more</button>
+      </div>  
+      <div class="publication">
+          <h3 class="pub-title">Modeling Approaches for Gain, Noise and Time Response of Avalanche Photodiodes for X-Rays Detection</h3>
+          <p class="pub-date">2024/11/26</p>
+          <p class="pub-abstract">
+            The powerful resource of parallelizing simple devices for realizing and enhancing complex operations comes with the drawback of multiple connections for addressing and controlling the individual elements. Here we report on a technological platform where several mechanical resonators can be individually probed and electrically actuated by using dispersive multiplexing within a single electrical channel. We demonstrate room temperature control of the individual device vibrational motion and spatially-resolved readouts. As the single elements have proven to be excellent bolometers and individual nodes for reservoir computing, our platform can be directly employed for single-channel addressing of multiple devices, with immediate applications for far-infrared cameras, spatial light modulators and recurrent neural networks operating at room temperature.
+          </p>
+          <button class="read-more">Read more</button>
+      </div>  
+      <div class="publication">
+          <h3 class="pub-title">Synchrotron Radiation Study of Gain, Noise, and Collection Efficiency of GaAs SAM-APDs with Staircase Structure</h3>
+          <p class="pub-date">2024/11/26</p>
+          <p class="pub-abstract">
+            The powerful resource of parallelizing simple devices for realizing and enhancing complex operations comes with the drawback of multiple connections for addressing and controlling the individual elements. Here we report on a technological platform where several mechanical resonators can be individually probed and electrically actuated by using dispersive multiplexing within a single electrical channel. We demonstrate room temperature control of the individual device vibrational motion and spatially-resolved readouts. As the single elements have proven to be excellent bolometers and individual nodes for reservoir computing, our platform can be directly employed for single-channel addressing of multiple devices, with immediate applications for far-infrared cameras, spatial light modulators and recurrent neural networks operating at room temperature.
+          </p>
+          <button class="read-more">Read more</button>
+      </div>  
+      <div class="publication">
+          <h3 class="pub-title">On the possibility to utilize a PCO Edge 4.2 bi scientific CMOS imager for extended ultra violet and soft X-ray photon detection</h3>
+          <p class="pub-date">2024/11/26</p>
+          <p class="pub-abstract">
+            The powerful resource of parallelizing simple devices for realizing and enhancing complex operations comes with the drawback of multiple connections for addressing and controlling the individual elements. Here we report on a technological platform where several mechanical resonators can be individually probed and electrically actuated by using dispersive multiplexing within a single electrical channel. We demonstrate room temperature control of the individual device vibrational motion and spatially-resolved readouts. As the single elements have proven to be excellent bolometers and individual nodes for reservoir computing, our platform can be directly employed for single-channel addressing of multiple devices, with immediate applications for far-infrared cameras, spatial light modulators and recurrent neural networks operating at room temperature.
+          </p>
+          <button class="read-more">Read more</button>
+      </div>  
+      <div class="publication">
+          <h3 class="pub-title">High-Resolution Imager Based on Time-to-Space Conversion</h3>
+          <p class="pub-date">2024/11/26</p>
+          <p class="pub-abstract">
+            The powerful resource of parallelizing simple devices for realizing and enhancing complex operations comes with the drawback of multiple connections for addressing and controlling the individual elements. Here we report on a technological platform where several mechanical resonators can be individually probed and electrically actuated by using dispersive multiplexing within a single electrical channel. We demonstrate room temperature control of the individual device vibrational motion and spatially-resolved readouts. As the single elements have proven to be excellent bolometers and individual nodes for reservoir computing, our platform can be directly employed for single-channel addressing of multiple devices, with immediate applications for far-infrared cameras, spatial light modulators and recurrent neural networks operating at room temperature.
+          </p>
+          <button class="read-more">Read more</button>
+      </div>  
+      <div class="publication">
+          <h3 class="pub-title">Novel High-Resolution Fully FPGA-based Detection Setup for High-Transfer Rate Time-Resolved Experiments</h3>
+          <p class="pub-date">2024/11/26</p>
+          <p class="pub-abstract">
+            The powerful resource of parallelizing simple devices for realizing and enhancing complex operations comes with the drawback of multiple connections for addressing and controlling the individual elements. Here we report on a technological platform where several mechanical resonators can be individually probed and electrically actuated by using dispersive multiplexing within a single electrical channel. We demonstrate room temperature control of the individual device vibrational motion and spatially-resolved readouts. As the single elements have proven to be excellent bolometers and individual nodes for reservoir computing, our platform can be directly employed for single-channel addressing of multiple devices, with immediate applications for far-infrared cameras, spatial light modulators and recurrent neural networks operating at room temperature.
+          </p>
+          <button class="read-more">Read more</button>
+      </div>  
+      <div class="publication">
+          <h3 class="pub-title">Fully FPGA-based Innovative Detection Setup for High-Resolution Time Resolved Experiments</h3>
+          <p class="pub-date">2024/11/26</p>
+          <p class="pub-abstract">
+            The powerful resource of parallelizing simple devices for realizing and enhancing complex operations comes with the drawback of multiple connections for addressing and controlling the individual elements. Here we report on a technological platform where several mechanical resonators can be individually probed and electrically actuated by using dispersive multiplexing within a single electrical channel. We demonstrate room temperature control of the individual device vibrational motion and spatially-resolved readouts. As the single elements have proven to be excellent bolometers and individual nodes for reservoir computing, our platform can be directly employed for single-channel addressing of multiple devices, with immediate applications for far-infrared cameras, spatial light modulators and recurrent neural networks operating at room temperature.
+          </p>
+          <button class="read-more">Read more</button>
+      </div>  
+      <div class="publication">
+          <h3 class="pub-title">Fully FPGA-based 3D (X,Y,t) Imaging System with Cross Delay-Lines Detectors and Eight-Channels High-Performance Time-to-Digital Converter</h3>
+          <p class="pub-date">2024/11/26</p>
+          <p class="pub-abstract">
+            The powerful resource of parallelizing simple devices for realizing and enhancing complex operations comes with the drawback of multiple connections for addressing and controlling the individual elements. Here we report on a technological platform where several mechanical resonators can be individually probed and electrically actuated by using dispersive multiplexing within a single electrical channel. We demonstrate room temperature control of the individual device vibrational motion and spatially-resolved readouts. As the single elements have proven to be excellent bolometers and individual nodes for reservoir computing, our platform can be directly employed for single-channel addressing of multiple devices, with immediate applications for far-infrared cameras, spatial light modulators and recurrent neural networks operating at room temperature.
+          </p>
+          <button class="read-more">Read more</button>
+      </div>  
+    </section>
 
-  <div class="container" id="myCross">
-    <canvas id="MainCanvas"></canvas>
-    <input type="text" id="hiddenInput" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" style="position: absolute; left: -9999px; opacity: 0;">
-  </div>
+    <!-- Contacts -->
+    <section id="contact">
+        <h2>Contacts</h2>
+        <p>Email: <a href="mailto:marco.cautero.96@elettra.eu">marco.cautero.96@elettra.eu</a></p>
+        <p>Personal Email: <a href="mailto:marcocautero96@gmail.com">marcocautero96@gmail.com</a></p>
+        <p>LinkedIn: <a href="https://www.linkedin.com/in/marco-cautero-50b4521b8/" target="_blank">LinkedIn Profile</a></p>
+        <!-- <p>GitHub: <a href="#" target="_blank">Profilo GitHub</a></p> -->
+    </section>
 
-  <div class="info" id="eventInfo">
-    <div class="h-divider">
-      <div class="shadow"></div>
-    </div>
-    <h2>Informazioni Evento</h2>
-   
-    <p><strong>Cerimonia:</strong>
-      <a href="https://maps.app.goo.gl/rfBpASNf5A1t3n1DA" target="_blank">Chiesa di San Leonardo, Collalto (UD)</a>
-    </p>
+    <footer>
+        <p>&copy; 2025 Marco Cautero</p>
+        <p>Site last updated 2025-09</p>
+    </footer>
 
-    <p><strong>Festeggiamenti:</strong>
-      <a href="https://maps.app.goo.gl/DWTupo1zHzcSng8w5" target="_blank">Castello d'Arcano Superiore</a>
-    </p>
-
-    <p><strong>Cerca il tuo nome o cognome per sapere a che tavolo sei: </strong>
-      <input type="text" id="ricerca" placeholder="Nome, cognome o tavolo" oninput="filtraElenco()">
-    </p>
-    <table>
-      <thead>
-        <tr>
-          <th>Cognome</th>
-          <th>Nome</th>
-          <th>Tavolo</th>
-        </tr>
-      </thead>
-      <tbody id="risultati"></tbody>
-    </table>
-
-    <!-- <p><strong>Playlist per entrare nel mood 😎:</strong>
-      <a href="https://open.spotify.com/intl-it/album/55aDarji66T5sb3cWEpDWS" target="_blank">Spotify</a>
-    </p> -->
-
-    <p><strong>Calca o inquadra il QR code per condividere con noi le tue foto:</strong></p>
-    <a href="https://drive.google.com/drive/folders/1YmWPPKqNG-MWlhqZpEZXnbQB48gL2NY6" target="_blank">
-      <img class="main" src="img/frame.png" alt="me" />
-    </a>
-  </div>
-
-  <footer>
-    © 2025 written by Merk
-  </footer>
-
-  <!-- jQuery prima -->
-  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-  
-  <!-- Cruciverba -->
-  <script src="src/cross.js"></script>
-  <script src="src/tableau.js"></script>
 </body>
 </html>
