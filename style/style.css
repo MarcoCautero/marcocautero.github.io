@@ -359,3 +359,20 @@ section.active {
 section h2 {
     margin-bottom: 1rem;
 }
+
+/* Rounded border */
+hr.rounded {
+  border-top: 5px solid #778da9;
+  border-radius: 5px;
+}
+
+.orcid-link {
+  display: inline-flex;
+  align-items: center; /* centra verticalmente icona e testo */
+  gap: 0.4rem;         /* spazio tra icona e testo */
+}
+
+.orcid-link img {
+  height: 24px;        /* ridimensiona correttamente */
+  width: auto;         /* mantiene proporzioni */
+}
