@@ -1,9 +1,9 @@
 :root {
   color-scheme: light;
-  --burgundy: #800020;
-  --moss: #648000;
-  --mint: #e0f0d0;
-  --paper: #f7f3e7;
+  --burgundy: #600010;
+  --moss: #802040;
+  --mint: #eee0ba;
+  --paper: #300002;
   --paper-light: #fffdf6;
   --ink: #342b27;
   --muted: #71685f;
@@ -30,7 +30,11 @@ body {
   background-image:
     radial-gradient(ellipse at 12% 18%, rgba(128, 0, 32, 0.045), transparent 34%),
     radial-gradient(ellipse at 88% 72%, rgba(100, 128, 0, 0.05), transparent 38%),
-    repeating-linear-gradient(0deg, rgba(91, 73, 52, 0.025) 0, rgba(91, 73, 52, 0.025) 1px, transparent 1px, transparent 4px);
+    url("../img/white-watercolor-paper-texture-background_561246-308.jpg.avif");
+  background-blend-mode: normal, normal, soft-light;
+  background-position: center, center, center;
+  background-repeat: no-repeat, no-repeat, no-repeat;
+  background-size: auto, auto, cover;
   font-family: Georgia, "Times New Roman", serif;
   line-height: 1.65;
 }
@@ -67,7 +71,12 @@ input:focus-visible,
   background-color: var(--paper-light);
   background-image:
     radial-gradient(ellipse at 10% 12%, rgba(100, 128, 0, 0.035), transparent 40%),
-    repeating-linear-gradient(0deg, rgba(91, 73, 52, 0.025) 0, rgba(91, 73, 52, 0.025) 1px, transparent 1px, transparent 5px);
+    linear-gradient(rgba(255, 253, 246, 0.82), rgba(255, 253, 246, 0.82)),
+    url("../img/white-watercolor-paper-texture-background_561246-308.jpg.avif");
+  background-blend-mode: normal;
+  background-position: center, center, center;
+  background-repeat: no-repeat;
+  background-size: auto, auto, cover;
   box-shadow: var(--shadow);
 }
 
@@ -118,7 +127,13 @@ input:focus-visible,
   padding: clamp(1.7rem, 7vw, 3.5rem);
   border: 3px solid #292443;
   border-radius: 1.4rem 1.4rem 1.4rem 0.35rem;
-  background: #fffdf7;
+  background-color: #fffdf7;
+  background-image:
+    linear-gradient(rgba(255, 253, 247, 0.86), rgba(255, 253, 247, 0.86)),
+    url("../img/white-watercolor-paper-texture-background_561246-308.jpg.avif");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
   box-shadow: 9px 10px 0 #f39a72;
   text-align: center;
   transform: rotate(-1deg);
