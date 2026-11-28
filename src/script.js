@@ -1,163 +1,169 @@
-// script/script.js
 document.addEventListener('DOMContentLoaded', () => {
-  const navLinks = Array.from(document.querySelectorAll('nav a[href*="#"]'));
-  const sections = Array.from(document.querySelectorAll('section[id]'));
+  const gate = document.getElementById('access-gate');
+  const form = document.getElementById('access-form');
+  const keywordInput = document.getElementById('access-keyword');
+  const feedback = document.getElementById('access-feedback');
+  const siteContent = document.getElementById('site-content');
+  const siteShell = document.getElementById('site-shell');
+  const pageSheet = document.getElementById('page-sheet');
+  const pageCounter = document.getElementById('page-counter');
+  const gameLink = document.querySelector('[data-open-game]');
+  const themeColor = document.querySelector('meta[name="theme-color"]');
 
-  if (sections.length === 0) return; // niente sezioni: esci
-
-  // Estrae l'id (es: "#about", "index.html#about", o URL completo)
-  function extractIdFromHref(href) {
-    if (!href) return null;
-    const i = href.indexOf('#');
-    if (i === -1) return null;
-    return href.slice(i + 1);
+  if (!gate || !form || !keywordInput || !feedback || !siteContent ||
+      !siteShell || !pageSheet || !pageCounter || !gameLink) {
+    return;
   }
 
-  // Mostra la sezione target e nasconde le altre
-  function showSection(targetId, updateHistory = true) {
-    if (!targetId) return;
-    let found = false;
+  const pages = Array.from(document.querySelectorAll('[data-page]'));
+  const pageLinks = Array.from(document.querySelectorAll('[data-page-link]'));
+  const homeLinks = Array.from(document.querySelectorAll('.brand, .home-button'));
+  let isAuthenticated = false;
+  let gameActive = false;
 
-    sections.forEach(sec => {
-      const active = sec.id === targetId;
-      sec.classList.toggle('active', active);
-      sec.setAttribute('aria-hidden', active ? 'false' : 'true');
-      if (active) found = true;
+  function setThemeColor(color) {
+    if (themeColor) themeColor.content = color;
+  }
+
+  function showPage(pageId) {
+    const targetPage = pages.find(page => page.dataset.page === pageId);
+    if (!targetPage) return;
+
+    siteShell.hidden = false;
+    pages.forEach(page => {
+      page.hidden = page !== targetPage;
     });
 
-    // Aggiorna stato "active" nel menu
-    navLinks.forEach(link => {
-      const id = extractIdFromHref(link.getAttribute('href') || link.href);
-      link.classList.toggle('active', id === targetId);
-    });
-
-    if (found && updateHistory) {
-      // Aggiorna hash senza aggiungere una nuova voce nella history
-      history.replaceState(null, '', '#' + targetId);
-
-      // Porta il focus sulla sezione (utile per accessibilità)
-      const activeSection = document.getElementById(targetId);
-      if (activeSection) {
-        if (!activeSection.hasAttribute('tabindex')) {
-          activeSection.setAttribute('tabindex', '-1'); // rende focusabile
-        }
-        activeSection.focus();
+    pageLinks.forEach(link => {
+      const active = link.dataset.pageLink === pageId;
+      link.classList.toggle('active', active);
+      if (active) {
+        link.setAttribute('aria-current', 'page');
+      } else {
+        link.removeAttribute('aria-current');
       }
-    }
+    });
+
+    const pageNumber = Number(targetPage.dataset.pageNumber);
+    pageCounter.textContent = `${String(pageNumber).padStart(2, '0')} / 04`;
+    pageSheet.classList.remove('page-turn');
+    void pageSheet.offsetWidth;
+    pageSheet.classList.add('page-turn');
+    pageSheet.setAttribute('aria-label', `${targetPage.querySelector('h1')?.textContent || 'Page'}, page ${pageNumber} of 4`);
+    pageSheet.focus({ preventScroll: true });
   }
 
-  // Click sui link del menu
-  navLinks.forEach(link => {
-    link.addEventListener('click', (e) => {
-      e.preventDefault();
-      const id = extractIdFromHref(link.getAttribute('href') || link.href);
-      if (id) showSection(id);
+  function openGame() {
+    if (gameActive) return;
+
+    gameActive = true;
+    siteShell.hidden = false;
+    siteShell.inert = true;
+    siteContent.classList.add('arcade-mode');
+    setThemeColor('#070914');
+    gameLink.classList.add('active');
+    gameLink.setAttribute('aria-current', 'page');
+    window.dispatchEvent(new Event('mim:game-open'));
+  }
+
+  function closeGame() {
+    gameActive = false;
+    siteShell.inert = false;
+    siteContent.classList.remove('arcade-mode');
+    gameLink.classList.remove('active');
+    gameLink.removeAttribute('aria-current');
+    setThemeColor('#f7f3e7');
+    history.replaceState(null, '', '#storia');
+    showPage('storia');
+  }
+
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    const keyword = keywordInput.value.trim().toLowerCase();
+    const destination = keyword === 'mim' ? 'storia' : keyword === 'game' ? 'gioco' : null;
+
+    if (!destination) {
+      feedback.textContent = 'Nope, not that one. Give it another try.';
+      keywordInput.setAttribute('aria-invalid', 'true');
+      keywordInput.value = '';
+      keywordInput.focus();
+      return;
+    }
+
+    isAuthenticated = true;
+    feedback.textContent = '';
+    keywordInput.removeAttribute('aria-invalid');
+    gate.hidden = true;
+    siteContent.hidden = false;
+
+    if (destination === 'gioco') {
+      setThemeColor('#070914');
+      history.replaceState(null, '', '#gioco');
+      showPage('storia');
+      openGame();
+    } else {
+      setThemeColor('#f7f3e7');
+      history.replaceState(null, '', '#storia');
+      showPage('storia');
+    }
+  });
+
+  keywordInput.addEventListener('input', () => {
+    keywordInput.removeAttribute('aria-invalid');
+    feedback.textContent = '';
+  });
+
+  pageLinks.forEach(link => {
+    link.addEventListener('click', event => {
+      event.preventDefault();
+      const pageId = link.dataset.pageLink;
+      setThemeColor('#f7f3e7');
+      history.replaceState(null, '', `#${pageId}`);
+      showPage(pageId);
     });
   });
 
-  // All'avvio: se c'è un hash valido nella URL mostra quella sezione, altrimenti mostra la prima
-  const initialHash = window.location.hash ? window.location.hash.slice(1) : null;
-  if (initialHash && sections.some(s => s.id === initialHash)) {
-    showSection(initialHash, false);
-  } else {
-    showSection(sections[0].id, false);
-  }
-});
+  homeLinks.forEach(link => {
+    link.addEventListener('click', event => {
+      event.preventDefault();
+      setThemeColor('#070914');
+      history.replaceState(null, '', '#storia');
+      showPage('storia');
+    });
+  });
 
-document.addEventListener('DOMContentLoaded', () => {
-  const pic = document.querySelector('.profile-pic');
-  if (!pic) return;
-  pic.style.cursor = 'pointer';
+  gameLink.addEventListener('click', event => {
+    event.preventDefault();
+    history.replaceState(null, '', '#gioco');
+    openGame();
+  });
 
-  pic.addEventListener('click', (e) => {
-    // evita comportamento predefinito se l'immagine è dentro un <a>
-    if (e && typeof e.preventDefault === 'function') e.preventDefault();
+  window.addEventListener('hashchange', () => {
+    if (!isAuthenticated) return;
 
-    const targetId = 'about';
-    const about = document.getElementById(targetId);
-
-    // 1) Prova a "cliccare" il link del menu relativo (se esiste)
-    const navLink = document.querySelector(`nav a[href*="#${targetId}"]`);
-    if (navLink) {
-      // dispatch di un MouseEvent per attivare eventuali listener già registrati
-      navLink.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true }));
-      // piccolo delay per permettere al handler di mostrare la sezione, poi focus
-      setTimeout(() => {
-        if (about) {
-          if (!about.hasAttribute('tabindex')) about.setAttribute('tabindex', '-1');
-          about.focus();
-        }
-      }, 80);
-      return;
-    }
-
-    // 2) Se c'è una funzione globale showSection -> usala
-    if (typeof window.showSection === 'function') {
-      window.showSection(targetId);
-      if (about) {
-        setTimeout(() => {
-          if (!about.hasAttribute('tabindex')) about.setAttribute('tabindex', '-1');
-          about.focus();
-        }, 50);
+    const pageId = window.location.hash.slice(1);
+    if (gameActive) {
+      if (pageId !== 'gioco') {
+        history.replaceState(null, '', '#gioco');
       }
       return;
     }
 
-    // 3) Fallback: mostra manualmente la sezione (se usi .active per mostrare)
-    if (about) {
-      document.querySelectorAll('section[id]').forEach(s => {
-        const isActive = s.id === targetId;
-        s.classList.toggle('active', isActive);
-        s.setAttribute('aria-hidden', isActive ? 'false' : 'true');
-      });
-      try { history.replaceState(null, '', '#' + targetId); } catch (err) {}
-      about.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      if (!about.hasAttribute('tabindex')) about.setAttribute('tabindex', '-1');
-      about.focus();
-      return;
+    if (pageId === 'gioco') {
+      setThemeColor('#070914');
+      showPage('storia');
+      openGame();
+    } else if (pages.some(page => page.dataset.page === pageId)) {
+      setThemeColor('#f7f3e7');
+      showPage(pageId);
     }
-
-    // 4) Ultima risorsa: cambia l'anchor (causerà comunque reload in alcuni casi)
-    location.hash = '#' + targetId;
   });
-});
 
+  window.addEventListener('mim:game-closed', closeGame);
 
-// Expand pubblication abstract
-document.addEventListener('DOMContentLoaded', () => {
-    const publications = document.querySelectorAll('.publication');
-
-    publications.forEach(pub => {
-        const btn = pub.querySelector('.read-more');
-        const abstract = pub.querySelector('.pub-abstract');
-        if (!btn || !abstract) return;
-
-        btn.addEventListener('click', (e) => {
-            e.stopPropagation(); // non chiudere subito col click globale
-
-            const isExpanded = pub.classList.contains('expanded');
-
-            // Chiudi tutte le pubblicazioni prima
-            publications.forEach(p => {
-                p.classList.remove('expanded');
-                const abs = p.querySelector('.pub-abstract');
-                if (abs) abs.style.maxHeight = null;
-            });
-
-            // Se non era già aperta → aprila
-            if (!isExpanded) {
-                pub.classList.add('expanded');
-                abstract.style.maxHeight = abstract.scrollHeight + "px";
-            }
-        });
-    });
-
-    // Click ovunque sulla pagina → chiudi tutte
-    document.addEventListener('click', () => {
-        publications.forEach(pub => {
-            pub.classList.remove('expanded');
-            const abstract = pub.querySelector('.pub-abstract');
-            if (abstract) abstract.style.maxHeight = null;
-        });
-    });
+  pageSheet.addEventListener('animationend', event => {
+    if (event.animationName === 'paper-turn') {
+      pageSheet.classList.remove('page-turn');
+    }
+  });
 });
