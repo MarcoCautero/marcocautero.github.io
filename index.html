@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#fff0c8">
   <title>MIM — A little paper adventure</title>
-  <link rel="stylesheet" href="style/style.css?v=17">
+  <link rel="stylesheet" href="style/style.css?v=18">
   <script src="src/script.js?v=14" defer></script>
-  <script src="src/platformer.js?v=46" defer></script>
+  <script src="src/platformer.js?v=47" defer></script>
 </head>
 <body>
   <section class="access-gate" id="access-gate" aria-labelledby="gate-title">
@@ -152,8 +152,10 @@
             <span id="platformer-music-status" role="status" aria-live="polite"></span>
           </div>
           <div class="platformer-touch-controls" aria-label="Touch controls">
-            <button type="button" data-platformer-control="left" aria-label="Move left">◀</button>
-            <button type="button" data-platformer-control="right" aria-label="Move right">▶</button>
+            <div class="platformer-movement-controls">
+              <button type="button" data-platformer-control="left" aria-label="Move left">◀</button>
+              <button type="button" data-platformer-control="right" aria-label="Move right">▶</button>
+            </div>
             <button type="button" data-platformer-control="jump" aria-label="Jump">Salta</button>
           </div>
         </div>

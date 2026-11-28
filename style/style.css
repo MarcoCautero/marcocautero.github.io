@@ -779,24 +779,36 @@ input:focus-visible,
 
 .platformer-touch-controls {
   display: none;
-  justify-content: center;
-  gap: 0.6rem;
+  justify-content: space-between;
+  align-items: center;
   margin-top: 0.8rem;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
 }
 
 .platformer-touch-controls[hidden] {
   display: none;
 }
 
+.platformer-movement-controls {
+  display: flex;
+  gap: 0.65rem;
+}
+
 .platformer-touch-controls button {
-  min-width: 3.3rem;
-  min-height: 2.8rem;
+  min-width: 4.25rem;
+  min-height: 3.5rem;
   border: 1px solid rgba(0, 234, 255, 0.55);
   border-radius: 0.2rem;
   background: #091722;
   color: #b6faff;
   font: 700 0.85rem/1 monospace;
   touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
 }
 
 .game-description {

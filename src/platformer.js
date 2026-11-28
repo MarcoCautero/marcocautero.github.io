@@ -165,6 +165,7 @@ document.addEventListener('DOMContentLoaded', () => {
   let animationFrame = 0;
   let audioContext = null;
   let musicEnabled = true;
+  let musicPlaying = false;
   let musicTimer = null;
   let musicNoteIndex = 0;
   let musicGeneration = 0;
@@ -176,7 +177,7 @@ document.addEventListener('DOMContentLoaded', () => {
   ];
 
   function playMusicStep() {
-    if (!audioContext || audioContext.state !== 'running' || !musicEnabled || !dialog.open) return;
+    if (!audioContext || audioContext.state !== 'running' || !musicEnabled || !musicPlaying || !dialog.open) return;
 
     const now = audioContext.currentTime;
     const frequency = musicNotes[musicNoteIndex];
@@ -230,6 +231,12 @@ document.addEventListener('DOMContentLoaded', () => {
       audioContext ||= new AudioContext();
       await audioContext.resume();
       if (generation !== musicGeneration || !dialog.open || !musicEnabled || musicTimer !== null) return;
+      if (audioContext.state !== 'running') {
+        musicPlaying = false;
+        musicStatus.textContent = 'Tocca il pulsante Musica per attivare l’audio.';
+        return;
+      }
+      musicPlaying = true;
       musicStatus.textContent = 'Musica 8-bit attiva.';
       playMusicStep();
     } catch (error) {
@@ -240,6 +247,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function stopMusic() {
     musicGeneration += 1;
+    musicPlaying = false;
     window.clearTimeout(musicTimer);
     musicTimer = null;
 
@@ -1053,7 +1061,9 @@ document.addEventListener('DOMContentLoaded', () => {
     if (musicEnabled) startMusic();
   });
 
-  musicToggle.addEventListener('click', () => setMusicEnabled(!musicEnabled));
+  musicToggle.addEventListener('click', () => {
+    setMusicEnabled(musicEnabled && musicPlaying ? false : true);
+  });
   dialogueAdvance.addEventListener('click', advanceStory);
   continueButton.addEventListener('click', () => dialog.close());
 
