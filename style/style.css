@@ -71,7 +71,7 @@ input:focus-visible,
   background-color: var(--paper-light);
   background-image:
     radial-gradient(ellipse at 10% 12%, rgba(100, 128, 0, 0.035), transparent 40%),
-    linear-gradient(rgba(255, 253, 246, 0.82), rgba(255, 253, 246, 0.82)),
+    linear-gradient(rgba(255, 253, 246, 0.5), rgba(255, 253, 246, 0.5)),
     url("../img/white-watercolor-paper-texture-background_561246-308.jpg.avif");
   background-blend-mode: normal;
   background-position: center, center, center;
@@ -129,7 +129,7 @@ input:focus-visible,
   border-radius: 1.4rem 1.4rem 1.4rem 0.35rem;
   background-color: #fffdf7;
   background-image:
-    linear-gradient(rgba(255, 253, 247, 0.86), rgba(255, 253, 247, 0.86)),
+    linear-gradient(rgba(255, 253, 247, 0.68), rgba(255, 253, 247, 0.68)),
     url("../img/white-watercolor-paper-texture-background_561246-308.jpg.avif");
   background-position: center;
   background-repeat: no-repeat;
@@ -276,9 +276,23 @@ input:focus-visible,
 }
 
 .site-shell {
+  position: relative;
+  isolation: isolate;
   display: flex;
   min-height: 100vh;
   flex-direction: column;
+  background-color: var(--burgundy);
+}
+
+.site-shell::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: url("../img/floral.jpg") center / 280px auto repeat;
+  content: "";
+  filter: invert(1);
+  opacity: 0.2;
+  pointer-events: none;
 }
 
 .site-header {
@@ -290,8 +304,9 @@ input:focus-visible,
   justify-content: space-between;
   gap: 1.5rem;
   padding: 0.75rem max(1.5rem, calc((100vw - 1180px) / 2));
+  border-bottom: 1px solid rgba(224, 240, 208, 0.14);
   background: var(--burgundy);
-  box-shadow: 0 5px 20px rgba(67, 0, 17, 0.16);
+  box-shadow: 0 3px 8px rgba(30, 0, 8, 0.28);
 }
 
 .brand {
@@ -396,10 +411,24 @@ input:focus-visible,
   z-index: 1;
   width: 100%;
   min-height: 32rem;
-  padding: clamp(1.5rem, 6vw, 4.2rem);
+  padding: 6rem clamp(1.5rem, 6vw, 4.2rem) clamp(1.5rem, 6vw, 4.2rem);
   transform-origin: left center;
   backface-visibility: hidden;
   touch-action: pan-y;
+}
+
+.page-sheet::before {
+  position: absolute;
+  top: 0.35rem;
+  left: 50%;
+  width: 9.5rem;
+  height: 5.35rem;
+  background: url("../img/Ghirlanda.png") center / contain no-repeat;
+  content: "";
+  opacity: 0.36;
+  pointer-events: none;
+  transform: translateX(-50%);
+  mix-blend-mode: multiply;
 }
 
 .page-sheet.arrive-from-left {
@@ -421,6 +450,20 @@ input:focus-visible,
   pointer-events: none;
   transform-origin: center;
   box-shadow: 0 24px 55px rgba(58, 42, 28, 0.24);
+}
+
+.page-sheet.is-dragging,
+.page-sheet.is-settling {
+  transform-origin: center;
+  animation: none;
+}
+
+.page-sheet.is-settling {
+  transition: transform 260ms cubic-bezier(0.2, 0.75, 0.25, 1);
+}
+
+.page-sheet.is-settling .page-transition-card {
+  transition: transform 260ms cubic-bezier(0.2, 0.75, 0.25, 1), opacity 260ms ease;
 }
 
 .page-transition-card .page-content {
@@ -525,6 +568,10 @@ input:focus-visible,
   background: transparent;
 }
 
+.arcade-mode .site-shell::before {
+  display: none;
+}
+
 .arcade-mode .site-header,
 .arcade-mode .site-footer {
   background: rgba(7, 9, 20, 0.96);
@@ -562,6 +609,10 @@ input:focus-visible,
   background: linear-gradient(145deg, rgba(12, 17, 34, 0.98), rgba(7, 10, 22, 0.98));
   box-shadow: 0 0 24px rgba(0, 234, 255, 0.08), 0 22px 65px rgba(0, 0, 0, 0.4);
   color: #e4fcff;
+}
+
+.arcade-mode .page-sheet::before {
+  display: none;
 }
 
 .platformer-dialog {
@@ -869,9 +920,7 @@ input:focus-visible,
   color: #a8c0cc;
 }
 
-.arcade-mode .page-counter {
-  color: #75eaf2;
-}
+
 
 .gallery-grid {
   display: grid;
@@ -982,22 +1031,14 @@ input:focus-visible,
   line-height: 1.4;
 }
 
-.page-counter {
-  position: relative;
-  z-index: 1;
-  justify-self: end;
-  margin: 1rem 0 0;
-  color: var(--muted);
-  font: 700 0.72rem/1.4 Arial, sans-serif;
-  letter-spacing: 0.1em;
-}
-
 .site-footer {
   display: flex;
   justify-content: space-between;
   gap: 1rem;
   padding: 1rem max(1.5rem, calc((100vw - 1180px) / 2));
+  border-top: 1px solid rgba(224, 240, 208, 0.14);
   background: var(--burgundy);
+  box-shadow: 0 -3px 8px rgba(30, 0, 8, 0.28);
   color: var(--mint);
   font: 0.75rem/1.5 Arial, sans-serif;
 }

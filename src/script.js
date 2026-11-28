@@ -6,12 +6,11 @@ document.addEventListener('DOMContentLoaded', () => {
   const siteContent = document.getElementById('site-content');
   const siteShell = document.getElementById('site-shell');
   const pageSheet = document.getElementById('page-sheet');
-  const pageCounter = document.getElementById('page-counter');
   const gameLink = document.querySelector('[data-open-game]');
   const themeColor = document.querySelector('meta[name="theme-color"]');
 
   if (!gate || !form || !keywordInput || !feedback || !siteContent ||
-      !siteShell || !pageSheet || !pageCounter || !gameLink) {
+      !siteShell || !pageSheet || !gameLink) {
     return;
   }
 
@@ -19,17 +18,40 @@ document.addEventListener('DOMContentLoaded', () => {
   const pageLinks = Array.from(document.querySelectorAll('[data-page-link]'));
   const homeLinks = Array.from(document.querySelectorAll('.brand, .home-button'));
   const pageOrder = ['storia', 'contatti', 'galleria'];
-  const totalPageCount = pageOrder.length + 1;
   let isAuthenticated = false;
   let gameActive = false;
   let returnPageId = 'storia';
   let currentPageId = pages.find(page => !page.hidden)?.dataset.page || 'storia';
   let swipeStart = null;
-  let suppressSwipeClick = false;
+  let liveSwipe = null;
 
   function clearPageTransition() {
     pageSheet.querySelectorAll('.page-transition-card').forEach(card => card.remove());
     pageSheet.classList.remove('arrive-from-left', 'arrive-from-right');
+  }
+
+  function updatePageNavigation(pageId) {
+    const targetPage = pages.find(page => page.dataset.page === pageId);
+    if (!targetPage) return;
+
+    pageLinks.forEach(link => {
+      const active = link.dataset.pageLink === pageId;
+      link.classList.toggle('active', active);
+      if (active) {
+        link.setAttribute('aria-current', 'page');
+      } else {
+        link.removeAttribute('aria-current');
+      }
+    });
+
+    const pageNumber = Number(targetPage.dataset.pageNumber);
+    pageSheet.setAttribute('aria-label', `${targetPage.querySelector('h1')?.textContent || 'Page'}, page ${pageNumber} of 4`);
+  }
+
+  function setVisiblePage(pageId) {
+    pages.forEach(page => {
+      page.hidden = page.dataset.page !== pageId;
+    });
   }
 
   function setThemeColor(color) {
@@ -70,24 +92,9 @@ document.addEventListener('DOMContentLoaded', () => {
       pageSheet.classList.add(direction > 0 ? 'arrive-from-right' : 'arrive-from-left');
     }
 
-    pages.forEach(page => {
-      page.hidden = page !== targetPage;
-    });
+    setVisiblePage(pageId);
     currentPageId = pageId;
-
-    pageLinks.forEach(link => {
-      const active = link.dataset.pageLink === pageId;
-      link.classList.toggle('active', active);
-      if (active) {
-        link.setAttribute('aria-current', 'page');
-      } else {
-        link.removeAttribute('aria-current');
-      }
-    });
-
-    const pageNumber = Number(targetPage.dataset.pageNumber);
-    pageCounter.textContent = `${String(pageNumber).padStart(2, '0')} / ${String(totalPageCount).padStart(2, '0')}`;
-    pageSheet.setAttribute('aria-label', `${targetPage.querySelector('h1')?.textContent || 'Page'}, page ${pageNumber} of 4`);
+    updatePageNavigation(pageId);
     pageSheet.focus({ preventScroll: true });
   }
 
@@ -102,7 +109,6 @@ document.addEventListener('DOMContentLoaded', () => {
     setThemeColor('#070914');
     gameLink.classList.add('active');
     gameLink.setAttribute('aria-current', 'page');
-    pageCounter.textContent = `${String(totalPageCount).padStart(2, '0')} / ${String(totalPageCount).padStart(2, '0')}`;
     window.dispatchEvent(new Event('mim:game-open'));
   }
 
@@ -209,49 +215,131 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   pageSheet.addEventListener('pointerdown', event => {
-    if (gameActive || event.pointerType !== 'touch' ||
+    if (gameActive || liveSwipe || event.pointerType !== 'touch' ||
         event.target.closest('a, button, input, textarea, select, [contenteditable="true"]')) {
       swipeStart = null;
       return;
     }
-    swipeStart = { x: event.clientX, y: event.clientY };
+    swipeStart = { x: event.clientX, y: event.clientY, pointerId: event.pointerId };
   });
 
-  pageSheet.addEventListener('pointerup', event => {
-    if (!swipeStart || gameActive) return;
+  function nextPageForSwipe(deltaX) {
+    const currentIndex = pageOrder.indexOf(currentPageId);
+    return pageOrder[currentIndex + (deltaX < 0 ? 1 : -1)];
+  }
+
+  function createOutgoingCard(pageId) {
+    const outgoingCard = pageSheet.cloneNode(true);
+    outgoingCard.removeAttribute('id');
+    outgoingCard.removeAttribute('tabindex');
+    outgoingCard.removeAttribute('aria-live');
+    outgoingCard.removeAttribute('aria-label');
+    outgoingCard.setAttribute('aria-hidden', 'true');
+    outgoingCard.classList.remove('arrive-from-left', 'arrive-from-right', 'is-dragging', 'is-settling');
+    outgoingCard.classList.add('page-transition-card');
+    outgoingCard.querySelectorAll('[id]').forEach(element => element.removeAttribute('id'));
+    outgoingCard.querySelectorAll('[data-page]').forEach(page => {
+      if (page.dataset.page !== pageId) page.remove();
+      else page.hidden = false;
+    });
+    pageSheet.append(outgoingCard);
+    return outgoingCard;
+  }
+
+  function beginLiveSwipe(nextPageId, direction) {
+    const outgoingCard = createOutgoingCard(currentPageId);
+    setVisiblePage(nextPageId);
+    pageSheet.classList.add('is-dragging');
+    liveSwipe = {
+      fromPageId: currentPageId,
+      toPageId: nextPageId,
+      direction,
+      progress: 0,
+      outgoingCard,
+      timeoutId: 0
+    };
+  }
+
+  function updateLiveSwipe(deltaX, deltaY) {
+    if (!swipeStart) return;
+    if (!liveSwipe) {
+      if (Math.abs(deltaX) < 8 || Math.abs(deltaX) <= Math.abs(deltaY) * 1.25) return;
+      const nextPageId = nextPageForSwipe(deltaX);
+      if (!nextPageId) return;
+      beginLiveSwipe(nextPageId, deltaX < 0 ? -1 : 1);
+    }
+
+    const width = pageSheet.getBoundingClientRect().width;
+    const progress = Math.min(Math.abs(deltaX) / width, 1);
+    liveSwipe.progress = progress;
+    pageSheet.style.transform = `translateX(${liveSwipe.direction * (1 - progress) * -9}%) scale(${0.97 + progress * 0.03})`;
+    liveSwipe.outgoingCard.style.transform = `translateX(${liveSwipe.direction * progress * 22}%) scale(${1 - progress * 0.12}) rotateY(${liveSwipe.direction * progress * -7}deg)`;
+    liveSwipe.outgoingCard.style.opacity = String(1 - progress * 0.35);
+  }
+
+  function finishLiveSwipe() {
+    if (!liveSwipe) return;
+    const completedSwipe = liveSwipe;
+    clearTimeout(completedSwipe.timeoutId);
+    const committed = completedSwipe.progress >= 0.28;
+    pageSheet.classList.remove('is-dragging');
+    pageSheet.classList.add('is-settling');
+    pageSheet.style.transform = committed
+      ? 'translateX(0) scale(1)'
+      : `translateX(${completedSwipe.direction * -9}%) scale(0.97)`;
+    completedSwipe.outgoingCard.style.transform = committed
+      ? `translateX(${completedSwipe.direction * 22}%) scale(0.88) rotateY(${completedSwipe.direction * -7}deg)`
+      : 'translateX(0) scale(1) rotateY(0)';
+    completedSwipe.outgoingCard.style.opacity = committed ? '0' : '1';
+    completedSwipe.timeoutId = window.setTimeout(() => completeLiveSwipe(completedSwipe), 320);
+    completedSwipe.outgoingCard.dataset.committed = String(committed);
+  }
+
+  function completeLiveSwipe(completedSwipe) {
+    if (liveSwipe !== completedSwipe) return;
+    clearTimeout(completedSwipe.timeoutId);
+    const committed = completedSwipe.outgoingCard.dataset.committed === 'true';
+    const pageId = committed ? completedSwipe.toPageId : completedSwipe.fromPageId;
+    setVisiblePage(pageId);
+    currentPageId = pageId;
+    pageSheet.querySelectorAll('.page-transition-card').forEach(card => card.remove());
+    pageSheet.classList.remove('is-dragging', 'is-settling');
+    pageSheet.style.removeProperty('transform');
+    liveSwipe = null;
+
+    if (committed) {
+      history.replaceState(null, '', `#${pageId}`);
+      setThemeColor('#f7f3e7');
+      updatePageNavigation(pageId);
+      pageSheet.focus({ preventScroll: true });
+    }
+  }
+
+  window.addEventListener('pointermove', event => {
+    if (!swipeStart || event.pointerId !== swipeStart.pointerId || gameActive) return;
     const deltaX = event.clientX - swipeStart.x;
     const deltaY = event.clientY - swipeStart.y;
+    if (!liveSwipe && Math.abs(deltaY) > Math.abs(deltaX) * 1.25) {
+      swipeStart = null;
+      return;
+    }
+    updateLiveSwipe(deltaX, deltaY);
+    if (liveSwipe) event.preventDefault();
+  });
+
+  window.addEventListener('pointerup', event => {
+    if (!swipeStart || event.pointerId !== swipeStart.pointerId || gameActive) return;
     swipeStart = null;
-    if (Math.abs(deltaX) < 55 || Math.abs(deltaX) <= Math.abs(deltaY) * 1.25) return;
+    if (!liveSwipe) return;
+    finishLiveSwipe();
+  });
 
-    const currentIndex = pageOrder.indexOf(currentPageId);
-    const nextPageId = pageOrder[currentIndex + (deltaX < 0 ? 1 : -1)];
-    if (!nextPageId) return;
-
-    suppressSwipeClick = true;
-    window.setTimeout(() => {
-      suppressSwipeClick = false;
-    }, 0);
-
-    if (nextPageId === 'gioco') {
-      history.replaceState(null, '', '#gioco');
-      setThemeColor('#070914');
-      openGame();
-    } else {
-      history.replaceState(null, '', `#${nextPageId}`);
-      setThemeColor('#f7f3e7');
-      showPage(nextPageId);
+  window.addEventListener('pointercancel', event => {
+    if (!swipeStart || event.pointerId !== swipeStart.pointerId) return;
+    swipeStart = null;
+    if (liveSwipe) {
+      liveSwipe.progress = 0;
+      finishLiveSwipe();
     }
   });
-
-  pageSheet.addEventListener('pointercancel', () => {
-    swipeStart = null;
-  });
-
-  pageSheet.addEventListener('click', event => {
-    if (!suppressSwipeClick) return;
-    event.preventDefault();
-    event.stopPropagation();
-    suppressSwipeClick = false;
-  }, true);
 });
