@@ -392,16 +392,47 @@ input:focus-visible,
 }
 
 .page-sheet {
+  position: relative;
   z-index: 1;
   width: 100%;
   min-height: 32rem;
   padding: clamp(1.5rem, 6vw, 4.2rem);
   transform-origin: left center;
   backface-visibility: hidden;
+  touch-action: pan-y;
 }
 
-.page-sheet.page-turn {
-  animation: paper-turn 420ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
+.page-sheet.arrive-from-left {
+  animation: postcard-arrive-from-left 620ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
+}
+
+.page-sheet.arrive-from-right {
+  animation: postcard-arrive-from-right 620ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
+}
+
+.page-transition-card {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  width: auto;
+  min-height: 100%;
+  margin: 0;
+  padding: inherit;
+  pointer-events: none;
+  transform-origin: center;
+  box-shadow: 0 24px 55px rgba(58, 42, 28, 0.24);
+}
+
+.page-transition-card .page-content {
+  animation: none;
+}
+
+.page-transition-card.leaving-left {
+  animation: postcard-leave-left 620ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
+}
+
+.page-transition-card.leaving-right {
+  animation: postcard-leave-right 620ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
 }
 
 .page-content {
@@ -971,14 +1002,47 @@ input:focus-visible,
   font: 0.75rem/1.5 Arial, sans-serif;
 }
 
-@keyframes paper-turn {
+@keyframes postcard-arrive-from-left {
   0% {
-    opacity: 0.45;
-    transform: rotateY(-7deg);
+    opacity: 0.5;
+    transform: translateX(-9%) scale(0.97) rotateY(3deg);
   }
   100% {
     opacity: 1;
-    transform: rotateY(0);
+    transform: translateX(0) scale(1) rotateY(0);
+  }
+}
+
+@keyframes postcard-arrive-from-right {
+  0% {
+    opacity: 0.5;
+    transform: translateX(9%) scale(0.97) rotateY(-3deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) scale(1) rotateY(0);
+  }
+}
+
+@keyframes postcard-leave-left {
+  0% {
+    opacity: 1;
+    transform: translateX(0) scale(1) rotateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(-22%) scale(0.88) rotateY(7deg);
+  }
+}
+
+@keyframes postcard-leave-right {
+  0% {
+    opacity: 1;
+    transform: translateX(0) scale(1) rotateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(22%) scale(0.88) rotateY(-7deg);
   }
 }
 
