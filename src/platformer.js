@@ -2,6 +2,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const dialog = document.getElementById('platformer-dialog');
   const canvas = document.getElementById('platformer-canvas');
   const context = canvas?.getContext('2d');
+  const gameBoard = document.querySelector('.platformer-board');
   const overlay = document.getElementById('platformer-overlay');
   const dialogue = document.getElementById('platformer-dialogue');
   const dialogueLabel = document.getElementById('platformer-dialogue-label');
@@ -19,7 +20,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const musicToggle = document.getElementById('platformer-music-toggle');
   const musicStatus = document.getElementById('platformer-music-status');
 
-  if (!dialog || !canvas || !context || !overlay || !dialogue || !dialogueLabel ||
+  if (!dialog || !canvas || !context || !gameBoard || !overlay || !dialogue || !dialogueLabel ||
       !dialogueText || !dialogueProgress || !dialogueAdvance || !touchControlsPanel ||
       !result || !status || !hudStatus || !distance || !deathCounter || !restartButton || !continueButton ||
       !musicToggle || !musicStatus) {
@@ -187,7 +188,7 @@ document.addEventListener('DOMContentLoaded', () => {
       oscillator.type = 'square';
       oscillator.frequency.value = frequency;
       gain.gain.setValueAtTime(0.0001, now);
-      gain.gain.exponentialRampToValueAtTime(0.018, now + 0.012);
+      gain.gain.exponentialRampToValueAtTime(0.12, now + 0.012);
       gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.14);
       oscillator.connect(gain);
       gain.connect(audioContext.destination);
@@ -201,7 +202,7 @@ document.addEventListener('DOMContentLoaded', () => {
       bass.type = 'triangle';
       bass.frequency.value = [130.81, 146.83, 164.81, 146.83][Math.floor(musicNoteIndex / 8) % 4];
       bassGain.gain.setValueAtTime(0.0001, now);
-      bassGain.gain.exponentialRampToValueAtTime(0.009, now + 0.01);
+      bassGain.gain.exponentialRampToValueAtTime(0.05, now + 0.01);
       bassGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.16);
       bass.connect(bassGain);
       bassGain.connect(audioContext.destination);
@@ -229,6 +230,14 @@ document.addEventListener('DOMContentLoaded', () => {
     const generation = musicGeneration;
     try {
       audioContext ||= new AudioContext();
+      audioContext.onstatechange = () => {
+        if (audioContext?.state !== 'running' && dialog.open && musicEnabled && phase !== 'complete') {
+          musicPlaying = false;
+          window.clearTimeout(musicTimer);
+          musicTimer = null;
+          musicStatus.textContent = 'Tocca il pulsante Musica per riattivare l’audio.';
+        }
+      };
       await audioContext.resume();
       if (generation !== musicGeneration || !dialog.open || !musicEnabled || musicTimer !== null) return;
       if (audioContext.state !== 'running') {
@@ -287,6 +296,19 @@ document.addEventListener('DOMContentLoaded', () => {
       a.y < b.y + b.height && a.y + a.height > b.y;
   }
 
+  function isDialoguePhase() {
+    return phase === 'intro' || phase === 'outro' || phase === 'secondOutro' || phase === 'fall';
+  }
+
+  function updateTouchControls() {
+    touchControlsPanel.hidden = false;
+    const disabled = phase !== 'playing';
+    touchControlsPanel.querySelectorAll('[data-platformer-control]').forEach(button => {
+      button.setAttribute('aria-disabled', String(disabled));
+      button.classList.toggle('is-disabled', disabled);
+    });
+  }
+
   function reset() {
     platforms.splice(startingPlatformCount);
     player.x = 24;
@@ -313,7 +335,7 @@ document.addEventListener('DOMContentLoaded', () => {
     touchControls.clear();
     jumpRequested = false;
     overlay.hidden = true;
-    touchControlsPanel.hidden = true;
+    updateTouchControls();
     showStoryLine('intro');
     hudStatus.textContent = '';
     distance.textContent = 'MAP 01';
@@ -330,7 +352,7 @@ document.addEventListener('DOMContentLoaded', () => {
     phase = 'outro';
     storyIndex = 0;
     overlay.hidden = true;
-    touchControlsPanel.hidden = true;
+    updateTouchControls();
     showStoryLine('outro');
     hudStatus.textContent = 'Hai trovato una Irene';
     status.textContent = 'Quando sei nel mezzo di una bella storia...';
@@ -368,7 +390,7 @@ document.addEventListener('DOMContentLoaded', () => {
     dialogue.hidden = true;
     if (section === 'intro') {
       phase = 'playing';
-      touchControlsPanel.hidden = false;
+      updateTouchControls();
       status.textContent = 'Muoviti con A/D o le frecce direzionali; salta con W, ↑, o Spazio.';
       canvas.focus({ preventScroll: true });
       lastFrameTime = 0;
@@ -397,6 +419,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function beginSecondOutro() {
     phase = 'secondOutro';
+    updateTouchControls();
     storyIndex = 0;
     player.vx = 0;
     girl.facing = 1;
@@ -406,6 +429,7 @@ document.addEventListener('DOMContentLoaded', () => {
   function finishSunset() {
     stopMusic();
     phase = 'complete';
+    updateTouchControls();
     result.textContent = '<3 THE END <3';
     overlay.hidden = false;
     status.textContent = '... è tempo di cominciare di nuove e più belle!';
@@ -415,6 +439,7 @@ document.addEventListener('DOMContentLoaded', () => {
   function finishTimeMachineEnding() {
     stopMusic();
     phase = 'complete';
+    updateTouchControls();
     result.textContent = 'Finale 3 - VIAGGIO NEL TEMPO!';
     overlay.hidden = false;
     status.textContent = 'E la storia continua altrove...';
@@ -427,6 +452,7 @@ document.addEventListener('DOMContentLoaded', () => {
     player.vx = 0;
     player.vy = 0;
     phase = 'complete';
+    updateTouchControls();
     keys.clear();
     touchControls.clear();
     dialogue.hidden = true;
@@ -447,8 +473,8 @@ document.addEventListener('DOMContentLoaded', () => {
     cameraX = 0;
     reachedMapThree = false;
     phase = 'playing';
+    updateTouchControls();
     dialogue.hidden = true;
-    touchControlsPanel.hidden = false;
     keys.clear();
     touchControls.clear();
     jumpRequested = false;
@@ -473,10 +499,10 @@ document.addEventListener('DOMContentLoaded', () => {
     player.vx = 0;
     player.vy = 0;
     phase = 'fall';
+    updateTouchControls();
     keys.clear();
     touchControls.clear();
     jumpRequested = false;
-    touchControlsPanel.hidden = true;
     dialogue.hidden = false;
     const messageIndex = Math.min(deathCount - 1, deathMessages.length - 1);
     dialogueLabel.textContent = `SCIVOLONI ${deathCount}`;
@@ -1040,11 +1066,22 @@ document.addEventListener('DOMContentLoaded', () => {
     touchControls.clear();
   });
 
+  gameBoard.addEventListener('pointerdown', event => {
+    if (!dialog.open || !isDialoguePhase() || event.target.closest('button')) return;
+    event.preventDefault();
+    advanceStory();
+  });
+
   document.querySelectorAll('[data-platformer-control]').forEach(button => {
     const control = button.dataset.platformerControl;
     button.addEventListener('pointerdown', event => {
-      if (!dialog.open || phase !== 'playing') return;
+      if (!dialog.open) return;
       event.preventDefault();
+      if (isDialoguePhase()) {
+        advanceStory();
+        return;
+      }
+      if (phase !== 'playing') return;
       button.setPointerCapture(event.pointerId);
       if (control === 'jump') jumpRequested = true;
       else touchControls.add(control);

@@ -811,6 +811,13 @@ input:focus-visible,
   user-select: none;
 }
 
+.platformer-touch-controls button.is-disabled {
+  border-color: rgba(0, 234, 255, 0.3);
+  color: #63828a;
+  cursor: default;
+  opacity: 0.62;
+}
+
 .game-description {
   margin: 0 0 1.1rem;
   color: #a8c0cc;
