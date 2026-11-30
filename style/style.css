@@ -583,6 +583,89 @@ input:focus-visible,
   color: var(--moss);
 }
 
+.contact-form-title {
+  margin: 2rem 0 0.8rem;
+  color: var(--moss);
+  font: 700 0.9rem/1.4 Arial, sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.contact-form {
+  display: grid;
+  gap: 1rem;
+  margin: 0 0 1.8rem;
+}
+
+.contact-field {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.contact-field label {
+  color: var(--ink);
+  font: 700 0.85rem/1.4 Arial, sans-serif;
+}
+
+.contact-field input,
+.contact-field textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 0.7rem 0.8rem;
+  border: 1px solid rgba(52, 43, 39, 0.28);
+  border-radius: 0.2rem;
+  background: rgba(255, 255, 255, 0.78);
+  color: var(--ink);
+  font: inherit;
+}
+
+.contact-field textarea {
+  resize: vertical;
+}
+
+.contact-honeypot {
+  display: none;
+}
+
+.contact-submit {
+  justify-self: start;
+  border: 2px solid var(--burgundy);
+  border-radius: 0.2rem;
+  background: var(--burgundy);
+  color: var(--mint);
+}
+
+.contact-submit:hover {
+  background: var(--moss);
+  color: var(--paper-light);
+}
+
+.contact-submit:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+
+.contact-privacy-note {
+  margin: -0.5rem 0 0;
+  color: var(--muted);
+  font: 0.78rem/1.5 Arial, sans-serif;
+}
+
+.contact-feedback {
+  min-height: 1.5em;
+  margin: 0;
+  color: var(--muted);
+  font: 0.9rem/1.5 Arial, sans-serif;
+}
+
+.contact-feedback[data-state="error"] {
+  color: #9c2635;
+}
+
+.contact-feedback[data-state="success"] {
+  color: #456b20;
+}
+
 .arcade-mode {
   min-height: 100vh;
   color: #e4fcff;

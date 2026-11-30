@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#fff0c8">
   <title>MIM — A little paper adventure</title>
-  <link rel="stylesheet" href="style/style.css?v=35">
-  <script src="src/script.js?v=17" defer></script>
+  <link rel="stylesheet" href="style/style.css?v=36">
+  <script src="src/script.js?v=18" defer></script>
   <script src="src/platformer.js?v=49" defer></script>
 </head>
 <body>
@@ -68,18 +68,27 @@
           <div class="page-content" id="page-contatti" data-page="contatti" data-page-number="2" hidden>
             <p class="page-kicker">Leave a little note · 02</p>
             <h1>Contatti</h1>
-            <p class="page-lead">Questions, ideas, collaborations, or just a friendly hello — the postbox is open.</p>
-            <div class="note-block">
-              <h2>Irene Passera</h2>
-              <p>Classical composer</p>
-              <p>Building electronics and firmware for real-time experiments, one careful measurement at a time.</p>
-            </div>
-            <div class="contact-list">
-              <a href="mailto:marco.cautero.96@elettra.eu">marco.cautero.96@elettra.eu</a>
-              <a href="mailto:marcocautero96@gmail.com">marcocautero96@gmail.com</a>
-              <a href="https://orcid.org/0000-0003-4976-2033" target="_blank" rel="noopener noreferrer">ORCID · 0000-0003-4976-2033 ↗</a>
-              <a href="https://www.linkedin.com/in/marco-cautero-50b4521b8/" target="_blank" rel="noopener noreferrer">LinkedIn profile ↗</a>
-            </div>
+            <p class="page-lead">è gradita conferma della partecipazione entro il... Se invitati al pranzo, scrivete le intolleranze o allergie.</p>
+            <h2 class="contact-form-title">Send a message</h2>
+            <form class="contact-form" id="contact-form" action="https://formsubmit.co/ajax/marcocautero96@gmail.com" method="POST">
+              <input type="hidden" name="_subject" value="New message from the MIM website">
+              <input class="contact-honeypot" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+              <div class="contact-field">
+                <label for="contact-name">Your name</label>
+                <input id="contact-name" name="name" type="text" autocomplete="name" maxlength="120" required>
+              </div>
+              <div class="contact-field">
+                <label for="contact-email">Your email</label>
+                <input id="contact-email" name="email" type="email" autocomplete="email" maxlength="254" required>
+              </div>
+              <div class="contact-field">
+                <label for="contact-message">Message</label>
+                <textarea id="contact-message" name="message" rows="6" maxlength="5000" required></textarea>
+              </div>
+              <button class="button button-primary contact-submit" type="submit">Send message</button>
+              <p class="contact-privacy-note">Messages are processed by FormSubmit and forwarded to marcocautero96@gmail.com.</p>
+              <p class="contact-feedback" id="contact-feedback" role="status" aria-live="polite"></p>
+            </form>
           </div>
 
           <div class="page-content" id="page-galleria" data-page="galleria" data-page-number="3" hidden>
