@@ -8,49 +8,9 @@ document.addEventListener('DOMContentLoaded', () => {
   const pageSheet = document.getElementById('page-sheet');
   const gameLink = document.querySelector('[data-open-game]');
   const themeColor = document.querySelector('meta[name="theme-color"]');
-  const contactForm = document.getElementById('contact-form');
-  const contactFeedback = document.getElementById('contact-feedback');
-  const contactSubmit = contactForm?.querySelector('button[type="submit"]');
-
   if (!gate || !form || !keywordInput || !feedback || !siteContent ||
       !siteShell || !pageSheet || !gameLink) {
     return;
-  }
-
-  if (contactForm && contactFeedback && contactSubmit) {
-    contactForm.addEventListener('submit', async event => {
-      event.preventDefault();
-      if (contactSubmit.disabled) return;
-
-      contactSubmit.disabled = true;
-      contactFeedback.dataset.state = 'pending';
-      contactFeedback.textContent = 'Sending your message…';
-
-      try {
-        const response = await fetch(contactForm.action, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            Accept: 'application/json'
-          },
-          body: JSON.stringify(Object.fromEntries(new FormData(contactForm)))
-        });
-        const result = await response.json();
-        if (!response.ok || (result.success !== true && result.success !== 'true')) {
-          throw new Error(result.message || `Form service returned ${response.status}.`);
-        }
-
-        contactForm.reset();
-        contactFeedback.dataset.state = 'success';
-        contactFeedback.textContent = 'Thanks — your message has been sent.';
-      } catch (error) {
-        contactFeedback.dataset.state = 'error';
-        contactFeedback.textContent = 'Your message could not be sent. Please use the email link below.';
-        console.error('Unable to send contact form:', error);
-      } finally {
-        contactSubmit.disabled = false;
-      }
-    });
   }
 
   const pages = Array.from(document.querySelectorAll('[data-page]'));
