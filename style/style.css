@@ -640,6 +640,27 @@ input:focus-visible,
   color: var(--paper-light);
 }
 
+.contact-field-error,
+.contact-feedback {
+  display: none;
+  margin: 0;
+  font: 0.82rem/1.5 Arial, sans-serif;
+}
+
+.contact-field-error[data-fs-active],
+.contact-feedback[data-fs-active] {
+  display: block;
+}
+
+.contact-field-error[data-fs-active],
+.contact-feedback-error[data-fs-active] {
+  color: #9c2635;
+}
+
+.contact-feedback-success[data-fs-active] {
+  color: #456b20;
+}
+
 .contact-privacy-note {
   margin: -0.5rem 0 0;
   color: var(--muted);
