@@ -188,7 +188,7 @@ document.addEventListener('DOMContentLoaded', () => {
       oscillator.type = 'square';
       oscillator.frequency.value = frequency;
       gain.gain.setValueAtTime(0.0001, now);
-      gain.gain.exponentialRampToValueAtTime(0.12, now + 0.012);
+      gain.gain.exponentialRampToValueAtTime(0.32, now + 0.012);
       gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.14);
       oscillator.connect(gain);
       gain.connect(audioContext.destination);
@@ -202,7 +202,7 @@ document.addEventListener('DOMContentLoaded', () => {
       bass.type = 'triangle';
       bass.frequency.value = [130.81, 146.83, 164.81, 146.83][Math.floor(musicNoteIndex / 8) % 4];
       bassGain.gain.setValueAtTime(0.0001, now);
-      bassGain.gain.exponentialRampToValueAtTime(0.05, now + 0.01);
+      bassGain.gain.exponentialRampToValueAtTime(0.12, now + 0.01);
       bassGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.16);
       bass.connect(bassGain);
       bassGain.connect(audioContext.destination);
