@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#fff0c8">
-  <title>MIM — A little paper adventure</title>
+  <title>MIM — A new adventure</title>
   <link rel="stylesheet" href="style/style.css?v=37">
   <script src="src/script.js?v=20" defer></script>
   <script src="src/platformer.js?v=49" defer></script>
@@ -36,58 +36,53 @@
           <span class="brand-mark" aria-hidden="true">M</span>
           <span class="brand-copy">
             <strong>MIM</strong>
-            <small>A paper adventure</small>
+            <small>A new adventure</small>
           </span>
         </a>
         <nav class="site-nav" aria-label="Main navigation">
-          <a href="#storia" data-page-link="storia">Curriculum</a>
-          <a href="#contatti" data-page-link="contatti">Contatti</a>
-          <a href="#galleria" data-page-link="galleria">Galileo</a>
+          <a href="#storia" data-page-link="storia">Storia</a>
+          <a href="#contatti" data-page-link="contatti">Contattaci</a>
+          <a href="#galleria" data-page-link="galleria">La giornata</a>
           <a href="#gioco" data-open-game>Gioco</a>
         </nav>
-        <a class="home-button" href="#storia">← Storia</a>
+        <!-- <a class="home-button" href="#storia">← Storia</a> -->
       </header>
 
       <main class="desk">
         <div class="paper-stack" aria-hidden="true"><span></span><span></span></div>
         <article class="paper page-sheet" id="page-sheet" tabindex="-1" aria-live="polite">
           <div class="page-content" id="page-storia" data-page="storia" data-page-number="1">
-            <p class="page-kicker">A note from the margins · 01</p>
+            <p class="page-kicker">Era ora... · 01</p>
             <h1>Storia</h1>
-            <p class="page-lead">Every little world starts with a few good ideas and a lot of curious tinkering.</p>
+            <p class="page-lead">Dopo tanto tempo, finalmente è arrivato il momento di raccontare la nostra storia.</p>
             <div class="note-block">
-              <h2>Made by</h2>
-              <p><strong>Irene Passera</strong> — engineer, researcher, and enthusiastic maker of this tiny paper universe.</p>
+              <h2>In Breve</h2>
+              <p><strong>Irene Passera</strong> — anche conosciuta come Iacopo Passera, è una famosa compositrice cresciuta in Toscana.</p>
             </div>
             <div class="note-block">
-              <h2>Inspiration</h2>
-              <p>Detectors, sensors, FPGA experiments, synchrotron light, and the satisfying click of a well-made interface.</p>
+              <h2>Marco</h2>
+              <p>Dopo una separazione interminabile, Marco si è finalmente deciso a prendere una decisione.</p>
             </div>
-            <p class="scribble">More names and credits will find their place here.</p>
+            <p class="scribble">Forse possiamo dilungarci di più qui.</p>
           </div>
 
           <div class="page-content" id="page-contatti" data-page="contatti" data-page-number="2" hidden>
             <p class="page-kicker">Leave a little note · 02</p>
             <h1>Contatti</h1>
-            <p class="page-lead">è gradita conferma della partecipazione entro il... Se invitati al pranzo, scrivete le intolleranze o allergie.</p>
-            <h2 class="contact-form-title">Send a message</h2>
+            <p class="page-lead">È gradita conferma della partecipazione entro il... Se invitati al pranzo, scrivete le intolleranze o allergie.</p>
+            <h2 class="contact-form-title">Invia un messaggio</h2>
             <form class="contact-form" id="contact-form" action="https://formspree.io/f/xkjrlpre" method="POST">
               <input type="hidden" name="_subject" value="New message from the MIM website">
               <input class="contact-honeypot" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
               <p class="contact-feedback contact-feedback-error" data-fs-error role="alert"></p>
               <div class="contact-field">
-                <label for="contact-name">Your name</label>
-                <input id="contact-name" name="name" type="text" autocomplete="name" maxlength="120" data-fs-field required>
-                <span class="contact-field-error" data-fs-error="name"></span>
-              </div>
-              <div class="contact-field">
-                <label for="contact-email">Your email</label>
+                <label for="contact-email">Il tuo indirizzo email</label>
                 <input id="contact-email" name="email" type="email" autocomplete="email" maxlength="254" data-fs-field required>
                 <span class="contact-field-error" data-fs-error="email"></span>
               </div>
               <div class="contact-field">
-                <label for="contact-message">Message</label>
-                <textarea id="contact-message" name="message" rows="6" maxlength="5000" data-fs-field required></textarea>
+                <label for="contact-message">Messaggio</label>
+                <textarea id="contact-message" name="message" rows="2" maxlength="5000" data-fs-field required></textarea>
                 <span class="contact-field-error" data-fs-error="message"></span>
               </div>
               <button class="button button-primary contact-submit" type="submit" data-fs-submit-btn>Send message</button>
@@ -97,13 +92,13 @@
           </div>
 
           <div class="page-content" id="page-galleria" data-page="galleria" data-page-number="3" hidden>
-            <p class="page-kicker">Collected along the way · 03</p>
+            <p class="page-kicker">Qualche fotina? · 03</p>
             <h1>Galleria</h1>
-            <p class="page-lead">A few snapshots from the notebook. These are placeholders for the gallery to come.</p>
+            <p class="page-lead">Non so, forse togliamo questa pagina.</p>
             <div class="gallery-grid">
               <figure class="gallery-card gallery-moss">
                 <div class="gallery-art art-wave" aria-hidden="true"><span></span><span></span><span></span></div>
-                <figcaption><strong>Signals in the noise</strong><small>Little patterns, patiently found.</small></figcaption>
+                <figcaption><strong>QR code al drive</strong><small>Per foto e video della giornata.</small></figcaption>
               </figure>
             </div>
             <p class="scribble">Your images can be added here whenever you are ready.</p>
