@@ -540,6 +540,22 @@ input:focus-visible,
   font-size: clamp(1.05rem, 2vw, 1.2rem);
 }
 
+.page-image {
+  width: min(100%, 38rem);
+  margin: clamp(1.25rem, 4vw, 2rem) auto 0;
+  padding: clamp(0.45rem, 2vw, 0.85rem);
+  border: 1px solid rgba(89, 73, 50, 0.28);
+  background: linear-gradient(145deg, #fffef9, #eee6d4);
+  box-shadow: 0 10px 24px rgba(58, 42, 28, 0.16);
+}
+
+.page-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid rgba(89, 73, 50, 0.2);
+}
+
 .note-block {
   margin: 1.35rem 0;
   padding: 0 0 1.1rem 1rem;
@@ -1045,6 +1061,25 @@ input:focus-visible,
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1rem;
+}
+
+.gallery-grid-qr {
+  max-width: 24rem;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.gallery-qr-link {
+  display: block;
+  padding: 0.55rem;
+  background: #fff;
+}
+
+.gallery-qr-image {
+  display: block;
+  width: min(100%, 20rem);
+  height: auto;
+  margin: 0 auto;
+  image-rendering: pixelated;
 }
 
 .gallery-card {

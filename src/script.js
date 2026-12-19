@@ -16,13 +16,18 @@ document.addEventListener('DOMContentLoaded', () => {
   const pages = Array.from(document.querySelectorAll('[data-page]'));
   const pageLinks = Array.from(document.querySelectorAll('[data-page-link]'));
   const homeLinks = Array.from(document.querySelectorAll('.brand, .home-button'));
-  const pageOrder = ['storia', 'contatti', 'galleria'];
+  const pageOrder = ['cerimonia', 'pranzo', 'festa', 'contattaci'];
   let isAuthenticated = false;
+  let hiddenPageId = null;
   let gameActive = false;
-  let returnPageId = 'storia';
-  let currentPageId = pages.find(page => !page.hidden)?.dataset.page || 'storia';
+  let returnPageId = 'cerimonia';
+  let currentPageId = pages.find(page => !page.hidden)?.dataset.page || 'cerimonia';
   let swipeStart = null;
   let liveSwipe = null;
+
+  function canAccessPage(pageId) {
+    return pageId !== hiddenPageId;
+  }
 
   function clearPageTransition() {
     pageSheet.querySelectorAll('.page-transition-card').forEach(card => card.remove());
@@ -44,12 +49,15 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     const pageNumber = Number(targetPage.dataset.pageNumber);
-    pageSheet.setAttribute('aria-label', `${targetPage.querySelector('h1')?.textContent || 'Page'}, page ${pageNumber} of 4`);
+    pageSheet.setAttribute('aria-label', `${targetPage.querySelector('h1')?.textContent || 'Page'}, page ${pageNumber} of 5`);
   }
 
   function setVisiblePage(pageId) {
     pages.forEach(page => {
-      page.hidden = page.dataset.page !== pageId;
+      page.hidden = page.dataset.page !== pageId || !canAccessPage(page.dataset.page);
+    });
+    pageLinks.forEach(link => {
+      link.hidden = !canAccessPage(link.dataset.pageLink);
     });
   }
 
@@ -59,7 +67,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function showPage(pageId) {
     const targetPage = pages.find(page => page.dataset.page === pageId);
-    if (!targetPage) return;
+    if (!targetPage || !canAccessPage(pageId)) return;
 
     const previousPage = pages.find(page => page.dataset.page === currentPageId);
     const previousIndex = pageOrder.indexOf(currentPageId);
@@ -125,7 +133,10 @@ document.addEventListener('DOMContentLoaded', () => {
   form.addEventListener('submit', event => {
     event.preventDefault();
     const keyword = keywordInput.value.trim().toLowerCase();
-    const destination = keyword === 'mim' ? 'storia' : keyword === 'game' ? 'gioco' : null;
+    const destination = keyword === 'mim'
+      ? 'cerimonia'
+      : keyword === 'festa' ? 'festa'
+        : keyword === 'game' ? 'gioco' : null;
 
     if (!destination) {
       feedback.textContent = 'Nope, not that one. Give it another try.';
@@ -136,6 +147,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     isAuthenticated = true;
+    hiddenPageId = keyword === 'mim' ? 'festa' : 'pranzo';
     feedback.textContent = '';
     keywordInput.removeAttribute('aria-invalid');
     gate.hidden = true;
@@ -144,12 +156,12 @@ document.addEventListener('DOMContentLoaded', () => {
     if (destination === 'gioco') {
       setThemeColor('#070914');
       history.replaceState(null, '', '#gioco');
-      showPage('storia');
+      showPage('cerimonia');
       openGame();
     } else {
       setThemeColor('#f7f3e7');
-      history.replaceState(null, '', '#storia');
-      showPage('storia');
+      history.replaceState(null, '', `#${destination}`);
+      showPage(destination);
     }
   });
 
@@ -162,6 +174,7 @@ document.addEventListener('DOMContentLoaded', () => {
     link.addEventListener('click', event => {
       event.preventDefault();
       const pageId = link.dataset.pageLink;
+      if (!canAccessPage(pageId)) return;
       setThemeColor('#f7f3e7');
       history.replaceState(null, '', `#${pageId}`);
       showPage(pageId);
@@ -172,8 +185,8 @@ document.addEventListener('DOMContentLoaded', () => {
     link.addEventListener('click', event => {
       event.preventDefault();
       setThemeColor('#070914');
-      history.replaceState(null, '', '#storia');
-      showPage('storia');
+      history.replaceState(null, '', '#cerimonia');
+      showPage('cerimonia');
     });
   });
 
@@ -199,7 +212,13 @@ document.addEventListener('DOMContentLoaded', () => {
       openGame();
     } else if (pages.some(page => page.dataset.page === pageId)) {
       setThemeColor('#f7f3e7');
-      showPage(pageId);
+      if (canAccessPage(pageId)) {
+        showPage(pageId);
+      } else {
+        const fallbackPageId = canAccessPage('festa') ? 'festa' : 'cerimonia';
+        history.replaceState(null, '', `#${fallbackPageId}`);
+        showPage(fallbackPageId);
+      }
     }
   });
 
@@ -223,8 +242,9 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   function nextPageForSwipe(deltaX) {
-    const currentIndex = pageOrder.indexOf(currentPageId);
-    return pageOrder[currentIndex + (deltaX < 0 ? 1 : -1)];
+    const availablePages = pageOrder.filter(canAccessPage);
+    const currentIndex = availablePages.indexOf(currentPageId);
+    return availablePages[currentIndex + (deltaX < 0 ? 1 : -1)];
   }
 
   function createOutgoingCard(pageId) {
