@@ -522,13 +522,14 @@ input:focus-visible,
   font-size: clamp(2.4rem, 6vw, 4rem);
   font-weight: 500;
   line-height: 1.1;
+  text-align: center;
 }
 
 .page-content h1::after {
   display: block;
   width: 3.4rem;
   height: 3px;
-  margin-top: 0.8rem;
+  margin: 0.8rem auto 0;
   background: var(--moss);
   content: "";
 }
