@@ -347,11 +347,17 @@ input:focus-visible,
 }
 
 .brand-mark {
-  width: 2.75rem;
-  height: 2.75rem;
-  border: 1px solid rgba(224, 240, 208, 0.65);
-  border-radius: 50%;
-  font-size: 1.1rem;
+  width: 3.25rem;
+  height: 3.25rem;
+  background: transparent;
+}
+
+.brand-mark img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: brightness(0) invert(1);
 }
 
 .brand-copy {
@@ -449,9 +455,9 @@ input:focus-visible,
   position: absolute;
   top: 0.35rem;
   left: 50%;
-  width: 9.5rem;
+  width: 5.35rem;
   height: 5.35rem;
-  background: url("../img/Ghirlanda.png") center / contain no-repeat;
+  background: url("../img/Iniziali_timbro.png") center / contain no-repeat;
   content: "";
   opacity: 0.36;
   pointer-events: none;
@@ -510,6 +516,12 @@ input:focus-visible,
   width: min(100%, 700px);
   margin: 0 auto;
   animation: ink-appear 300ms ease both;
+}
+
+#page-cerimonia,
+#page-pranzo,
+#page-festa {
+  text-align: center;
 }
 
 .page-kicker {
@@ -722,10 +734,8 @@ input:focus-visible,
 }
 
 .arcade-mode .brand-mark {
-  border-color: #00eaff;
-  background: #081522;
-  color: #00eaff;
-  box-shadow: 0 0 12px rgba(0, 234, 255, 0.5);
+  background: transparent;
+  box-shadow: none;
 }
 
 .arcade-mode .site-nav a:hover,
@@ -1066,6 +1076,7 @@ input:focus-visible,
 
 .gallery-grid-qr {
   max-width: 24rem;
+  margin-inline: auto;
   grid-template-columns: minmax(0, 1fr);
 }
 
