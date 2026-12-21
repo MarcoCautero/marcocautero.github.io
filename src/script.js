@@ -8,6 +8,68 @@ document.addEventListener('DOMContentLoaded', () => {
   const pageSheet = document.getElementById('page-sheet');
   const gameLink = document.querySelector('[data-open-game]');
   const themeColor = document.querySelector('meta[name="theme-color"]');
+  const languageToggles = Array.from(document.querySelectorAll('[data-language-toggle]'));
+  let currentLanguage = 'it';
+
+  const englishTranslations = {
+    documentTitle: 'MIM — October 2027',
+    brandDate: 'October 2027',
+    gateEyebrow: 'A little private page',
+    gateTitle: 'Hey, friend!',
+    gateIntro: 'Have a secret word? Enter it here to access the site.',
+    passwordLabel: 'Password',
+    passwordPlaceholder: "It's a secret...",
+    gateSubmit: "Let's go!",
+    noscript: 'Enable JavaScript to open this site.',
+    brandHome: 'MIM home',
+    mainNavLabel: 'Main navigation',
+    navCeremony: 'Ceremony',
+    navLunch: 'Lunch',
+    navParty: 'Party',
+    navContact: 'Contact us',
+    navGame: 'Game',
+    ceremonyTitle: 'Ceremony',
+    ceremonyStart: 'The ceremony begins at 11:00 at the church of',
+    ceremonyAdvice: 'We recommend arriving a little early to find a seat.',
+    churchImageAlt: "Photo of Sant'Eufemia church",
+    lunchTitle: 'Lunch',
+    lunchAt: 'The day continues with lunch at',
+    lunchInNimis: 'in Nimis.',
+    lunchConfirmation: 'Please RSVP by June 30.',
+    lunchDietary: 'If you are joining us for lunch, please let us know about any food intolerances or allergies.',
+    photosLead: 'Browse and share photos and videos from the day.',
+    photosTitle: 'Photos and videos',
+    qrCaption: 'Scan the QR code or tap to open the Drive folder.',
+    qrImageAlt: 'QR code to open the shared Drive folder with photos and videos',
+    partyTitle: 'Celebration',
+    partyAt: 'The celebrations begin at 6:00 PM at',
+    contactTitle: 'Contact us',
+    contactLead: 'Please RSVP. For questions or requests, leave us a message.',
+    contactFormTitle: 'Send a message',
+    contactEmail: 'Your email address',
+    contactMessage: 'Message',
+    contactSubmit: 'Send message',
+    contactSuccess: 'Thank you — your message has been sent.',
+    contactPrivacy: 'Messages are processed by Formspree and sent to marcocautero96@gmail.com.',
+    gameTitle: 'A lovely day',
+    gameDescription: 'Explore the map and avoid the craters. Move with A and D or the arrow keys.',
+    hudStatus: 'Go to work',
+    gameStatus: 'Ready... set... go!',
+    gameRestart: 'Play again',
+    playerLabel: 'PLAYER 1',
+    canvasLabel: 'Pixel-art platform game with village roads and cars. Move with A and D or the arrow keys, jump with W, the up arrow, or Space, and find your friend. Falling opens a retry dialogue and increments the fall count.',
+    dialogueLabel: 'Story dialogue',
+    gameContinue: 'Continue to the site',
+    touchControls: 'Touch controls',
+    moveLeft: 'Move left',
+    moveRight: 'Move right',
+    jump: 'Jump',
+    invalidPassword: 'That password is not correct. Please try again.',
+    switchToItalian: 'Switch to Italian',
+    switchToEnglish: 'Switch to English',
+    switchToEnglishItalian: "Passa all'inglese"
+  };
+
   if (!gate || !form || !keywordInput || !feedback || !siteContent ||
       !siteShell || !pageSheet || !gameLink) {
     return;
@@ -24,6 +86,65 @@ document.addEventListener('DOMContentLoaded', () => {
   let currentPageId = pages.find(page => !page.hidden)?.dataset.page || 'cerimonia';
   let swipeStart = null;
   let liveSwipe = null;
+
+  function applyLanguage(language) {
+    currentLanguage = language;
+    document.documentElement.lang = language;
+
+    document.querySelectorAll('[data-i18n]').forEach(element => {
+      element.dataset.i18nOriginal ??= element.textContent;
+      element.textContent = language === 'en'
+        ? englishTranslations[element.dataset.i18n]
+        : element.dataset.i18nOriginal;
+    });
+
+    document.querySelectorAll('[data-i18n-aria-label]').forEach(element => {
+      const key = element.dataset.i18nAriaLabel;
+      if (language === 'en') {
+        element.dataset.i18nOriginalAriaLabel ??= element.getAttribute('aria-label') || '';
+        element.setAttribute('aria-label', englishTranslations[key]);
+      } else {
+        element.setAttribute('aria-label', element.dataset.i18nOriginalAriaLabel || '');
+      }
+    });
+
+    document.querySelectorAll('[data-i18n-alt]').forEach(element => {
+      const key = element.dataset.i18nAlt;
+      if (language === 'en') {
+        element.dataset.i18nOriginalAlt ??= element.getAttribute('alt') || '';
+        element.setAttribute('alt', englishTranslations[key]);
+      } else {
+        element.setAttribute('alt', element.dataset.i18nOriginalAlt || '');
+      }
+    });
+
+    document.querySelectorAll('[data-i18n-placeholder]').forEach(element => {
+      const key = element.dataset.i18nPlaceholder;
+      if (language === 'en') {
+        element.dataset.i18nOriginalPlaceholder ??= element.getAttribute('placeholder') || '';
+        element.setAttribute('placeholder', englishTranslations[key]);
+      } else {
+        element.setAttribute('placeholder', element.dataset.i18nOriginalPlaceholder || '');
+      }
+    });
+
+    languageToggles.forEach(button => {
+      button.textContent = language === 'it' ? 'English' : 'Italiano';
+      button.setAttribute('aria-label', language === 'it'
+        ? englishTranslations.switchToEnglishItalian
+        : englishTranslations.switchToItalian);
+      button.setAttribute('aria-pressed', String(language === 'en'));
+    });
+
+    if (feedback.textContent) {
+      feedback.textContent = language === 'it'
+        ? 'La parola non è corretta. Riprova.'
+        : englishTranslations.invalidPassword;
+    }
+
+    updatePageNavigation(currentPageId);
+    window.dispatchEvent(new CustomEvent('mim:language-change', { detail: { language } }));
+  }
 
   function canAccessPage(pageId) {
     return pageId !== hiddenPageId;
@@ -49,7 +170,9 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     const pageNumber = Number(targetPage.dataset.pageNumber);
-    pageSheet.setAttribute('aria-label', `${targetPage.querySelector('h1')?.textContent || 'Page'}, page ${pageNumber} of 5`);
+    const pageLabel = currentLanguage === 'it' ? 'Pagina' : 'Page';
+    const ofLabel = currentLanguage === 'it' ? 'di' : 'of';
+    pageSheet.setAttribute('aria-label', `${pageLabel} ${targetPage.querySelector('h1')?.textContent || 'Page'}, ${pageLabel.toLowerCase()} ${pageNumber} ${ofLabel} 5`);
   }
 
   function setVisiblePage(pageId) {
@@ -64,6 +187,12 @@ document.addEventListener('DOMContentLoaded', () => {
   function setThemeColor(color) {
     if (themeColor) themeColor.content = color;
   }
+
+  languageToggles.forEach(button => {
+    button.addEventListener('click', () => {
+      applyLanguage(currentLanguage === 'it' ? 'en' : 'it');
+    });
+  });
 
   function showPage(pageId) {
     const targetPage = pages.find(page => page.dataset.page === pageId);
@@ -139,7 +268,9 @@ document.addEventListener('DOMContentLoaded', () => {
         : keyword === 'game' ? 'gioco' : null;
 
     if (!destination) {
-      feedback.textContent = 'Nope, not that one. Give it another try.';
+      feedback.textContent = currentLanguage === 'it'
+        ? 'La parola non è corretta. Riprova.'
+        : englishTranslations.invalidPassword;
       keywordInput.setAttribute('aria-invalid', 'true');
       keywordInput.value = '';
       keywordInput.focus();

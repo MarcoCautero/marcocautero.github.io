@@ -27,35 +27,150 @@ document.addEventListener('DOMContentLoaded', () => {
     return;
   }
 
-  const story = {
-    intro: [
-      'M: Oh che bella giornata tra le montagne...',
-      'M: Il sole splende e c\'è proprio una bella arietta rinfrescante.',
-      'M: Penso che potrei proprio andare a lavoro a piedi... cosa mai potrebbe succedere...'
-    ],
-    outro: [
-      'M: Irene?!!! Che ci fai tu qui??',
-      'I: Beh ormai sono tornata da Firenze, e ho pensato di farti una sorpresa!',
-      'M: Ah giusto, non mi sono ancora abituato all\'idea che tu sia tornata... Ti va di fare una passeggiata insieme?',
-      'I: Ma certo... :)',
-    ],
-    secondOutro: [
-      'M: Aspetta... ',
-      'I: ...',
-      'M: ... mi vuoi sposare?',
-      'M: ...',
-      'I: Ahaha, ma sciocchino, me lo hai già chiesto...',
-      'M: Ah giusto, non mi sono abituato neanche a questo! ;)',
-    ]
+  const gameCopy = {
+    it: {
+      story: {
+        intro: [
+          'M: Oh che bella giornata tra le montagne...',
+          'M: Il sole splende e c\'è proprio una bella arietta rinfrescante.',
+          'M: Penso che potrei proprio andare a lavoro a piedi... cosa mai potrebbe succedere...'
+        ],
+        outro: [
+          'M: Irene?!!! Che ci fai tu qui??',
+          'I: Beh ormai sono tornata da Firenze, e ho pensato di farti una sorpresa!',
+          'M: Ah giusto, non mi sono ancora abituato all\'idea che tu sia tornata... Ti va di fare una passeggiata insieme?',
+          'I: Ma certo... :)'
+        ],
+        secondOutro: [
+          'M: Aspetta... ',
+          'I: ...',
+          'M: ... mi vuoi sposare?',
+          'M: ...',
+          'I: Ahaha, ma sciocchino, me lo hai già chiesto...',
+          'M: Ah giusto, non mi sono abituato neanche a questo! ;)'
+        ]
+      },
+      deathMessages: [
+        'No aspetta, non si va di qua...',
+        'Mhhh... non è andata così...',
+        'Proprio non hai voglia di mandarmi a lavorare oggi, eh?!',
+        'Vedo che ci hai preso gusto...',
+        'Ok stopp!!!',
+        'Lo hai voluto tu...'
+      ],
+      musicUnsupported: 'La musica non è supportata da questo browser.',
+      musicResume: 'Tocca il pulsante Musica per riattivare l’audio.',
+      musicTap: 'Tocca il pulsante Musica per attivare l’audio.',
+      musicActive: 'Musica 8-bit attiva.',
+      musicStartError: 'Impossibile avviare la musica. Riprova con il pulsante.',
+      musicPauseError: 'Impossibile mettere in pausa la musica.',
+      musicOn: '♫ Musica: attiva',
+      musicOff: '♫ Musica: spenta',
+      musicDisabled: 'Musica disattivata.',
+      map: 'MAPPA',
+      fallCounter: count => `CADUTE ${count}`,
+      introLabel: 'PRIMO LIVELLO',
+      outroLabel: 'ALLA FINE DELLA GIORNATA',
+      secondOutroLabel: 'PIÙ LONTANO, INSIEME',
+      introProgress: 'inizio',
+      outroProgress: 'conclusione',
+      secondOutroProgress: 'secondo finale',
+      advance: 'Premi un tasto',
+      startGame: 'Inizia gioco',
+      continueWalk: 'Continua la passeggiata',
+      finishStory: 'Completa storia',
+      foundIrene: 'Hai trovato Irene',
+      middleOfStory: 'Quando sei nel mezzo di una bella storia...',
+      controlsHint: 'Muoviti con A/D o le frecce direzionali; salta con W, ↑, o Spazio.',
+      storyEnding: '... che ormai è giunta al termine...',
+      newBeginning: '... è tempo di cominciare di nuove e più belle!',
+      timeMachineEnding: 'Finale 3 - VIAGGIO NEL TEMPO!',
+      storyContinues: 'E la storia continua altrove...',
+      aloneEnding: 'Finale 2 - Marco sei solo',
+      leftIrene: 'Hai lasciato Irene indietro.',
+      noMoreHoles: 'Niente più buche, ora non hai scuse!',
+      retry: 'Di nuovo in pista. Ritenta!',
+      retryButton: 'Riprova',
+      filledCraterStatus: count => `Scivolo ${count}. I crateri sono riempiti ora.`,
+      retryStatus: count => `Scivolo ${count}. Premi un tasto per riprovare.`,
+      timeMachineActivating: 'Il TARDIS si sta attivando...',
+      timeTravel: 'VIAGGIO NEL TEMPO'
+    },
+    en: {
+      story: {
+        intro: [
+          'M: What a beautiful day in the mountains...',
+          'M: The sun is shining, and there is such a lovely, refreshing breeze.',
+          'M: I think I might walk to work... what could possibly happen...'
+        ],
+        outro: [
+          'M: Irene?!!! What are you doing here??',
+          'I: Well, I am back from Florence, and I wanted to surprise you!',
+          'M: Oh right, I still haven’t got used to you being back... Would you like to go for a walk together?',
+          'I: Of course... :)'
+        ],
+        secondOutro: [
+          'M: Wait...',
+          'I: ...',
+          'M: ... will you marry me?',
+          'M: ...',
+          'I: Haha, silly, you already asked me...',
+          'M: Oh right, I haven’t got used to that either! ;)'
+        ]
+      },
+      deathMessages: [
+        'Wait, not this way...',
+        'Hmm... that is not how it happened...',
+        'You really don’t want me to go to work today, do you?!',
+        'Looks like you’re getting the hang of falling...',
+        'Okay, stop!!!',
+        'You asked for it...'
+      ],
+      musicUnsupported: 'Music is not supported by this browser.',
+      musicResume: 'Tap the Music button to resume audio.',
+      musicTap: 'Tap the Music button to enable audio.',
+      musicActive: '8-bit music is on.',
+      musicStartError: 'Could not start the music. Try the button again.',
+      musicPauseError: 'Could not pause the music.',
+      musicOn: '♫ Music: on',
+      musicOff: '♫ Music: off',
+      musicDisabled: 'Music is off.',
+      map: 'MAP',
+      fallCounter: count => `FALLS ${count}`,
+      introLabel: 'FIRST LEVEL',
+      outroLabel: 'AT THE END OF THE DAY',
+      secondOutroLabel: 'FURTHER, TOGETHER',
+      introProgress: 'intro',
+      outroProgress: 'ending',
+      secondOutroProgress: 'second ending',
+      advance: 'Press any key',
+      startGame: 'Start game',
+      continueWalk: 'Continue the walk',
+      finishStory: 'Finish the story',
+      foundIrene: 'You found Irene',
+      middleOfStory: 'When you are in the middle of a beautiful story...',
+      controlsHint: 'Move with A/D or the arrow keys; jump with W, ↑, or Space.',
+      storyEnding: '... which has now come to an end...',
+      newBeginning: '... it is time to begin something new and even more beautiful!',
+      timeMachineEnding: 'Ending 3 - TIME TRAVEL!',
+      storyContinues: 'And the story continues elsewhere...',
+      aloneEnding: 'Ending 2 - Marco is alone',
+      leftIrene: 'You left Irene behind.',
+      noMoreHoles: 'No more craters. Now you have no excuses!',
+      retry: 'Back on your feet. Try again!',
+      retryButton: 'Try again',
+      filledCraterStatus: count => `Fall ${count}. The craters are filled in now.`,
+      retryStatus: count => `Fall ${count}. Press a key to try again.`,
+      timeMachineActivating: 'The TARDIS is powering up...',
+      timeTravel: 'TIME TRAVEL'
+    }
   };
-  const deathMessages = [
-    'No aspetta, non si va di qua...',
-    'Mhhh... non è andata così...',
-    'Proprio non hai voglia di mandarmi a lavorare oggi, eh?!',
-    'Vedo che ci hai preso gusto...',
-    'Ok stopp!!!',
-    'Lo hai voluto tu...'
-  ];
+  let language = document.documentElement.lang === 'en' ? 'en' : 'it';
+
+  function gameText(key, ...args) {
+    const value = gameCopy[language][key];
+    return typeof value === 'function' ? value(...args) : value;
+  }
   const viewWidth = canvas.width;
   const viewHeight = canvas.height;
   const worldWidth = 1450;
@@ -170,6 +285,7 @@ document.addEventListener('DOMContentLoaded', () => {
   let musicTimer = null;
   let musicNoteIndex = 0;
   let musicGeneration = 0;
+  let completedEnding = null;
   const musicNotes = [
     659.25, 0, 783.99, 0, 987.77, 783.99, 659.25, 523.25,
     587.33, 0, 698.46, 0, 880, 698.46, 587.33, 493.88,
@@ -223,7 +339,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const AudioContext = window.AudioContext || window.webkitAudioContext;
     if (!AudioContext) {
       musicToggle.disabled = true;
-      musicStatus.textContent = 'La musica non è supportata da questo browser.';
+      musicStatus.textContent = gameText('musicUnsupported');
       return;
     }
 
@@ -235,21 +351,21 @@ document.addEventListener('DOMContentLoaded', () => {
           musicPlaying = false;
           window.clearTimeout(musicTimer);
           musicTimer = null;
-          musicStatus.textContent = 'Tocca il pulsante Musica per riattivare l’audio.';
+          musicStatus.textContent = gameText('musicResume');
         }
       };
       await audioContext.resume();
       if (generation !== musicGeneration || !dialog.open || !musicEnabled || musicTimer !== null) return;
       if (audioContext.state !== 'running') {
         musicPlaying = false;
-        musicStatus.textContent = 'Tocca il pulsante Musica per attivare l’audio.';
+        musicStatus.textContent = gameText('musicTap');
         return;
       }
       musicPlaying = true;
-      musicStatus.textContent = 'Musica 8-bit attiva.';
+      musicStatus.textContent = gameText('musicActive');
       playMusicStep();
     } catch (error) {
-      musicStatus.textContent = 'Impossibile avviare la musica. Riprova con il pulsante.';
+      musicStatus.textContent = gameText('musicStartError');
       console.error('Unable to start platformer music:', error);
     }
   }
@@ -262,7 +378,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (audioContext?.state === 'running') {
       audioContext.suspend().catch(error => {
-        musicStatus.textContent = 'Impossibile mettere in pausa la musica.';
+        musicStatus.textContent = gameText('musicPauseError');
         console.error('Unable to pause platformer music:', error);
       });
     }
@@ -271,12 +387,12 @@ document.addEventListener('DOMContentLoaded', () => {
   function setMusicEnabled(enabled) {
     musicEnabled = enabled;
     musicToggle.setAttribute('aria-pressed', String(enabled));
-    musicToggle.textContent = `♫ Musica: ${enabled ? 'attiva' : 'spenta'}`;
+    musicToggle.textContent = enabled ? gameText('musicOn') : gameText('musicOff');
     if (enabled && dialog.open) {
       startMusic();
     } else {
       stopMusic();
-      musicStatus.textContent = enabled ? '' : 'Musica disattivata.';
+      musicStatus.textContent = enabled ? '' : gameText('musicDisabled');
     }
   }
 
@@ -324,6 +440,7 @@ document.addEventListener('DOMContentLoaded', () => {
     phase = 'intro';
     storyIndex = 0;
     deathCount = 0;
+    completedEnding = null;
     reachedMapThree = false;
     timeMachineRevealTime = null;
     timeMachineEndingStartTime = null;
@@ -338,8 +455,8 @@ document.addEventListener('DOMContentLoaded', () => {
     updateTouchControls();
     showStoryLine('intro');
     hudStatus.textContent = '';
-    distance.textContent = 'MAP 01';
-    deathCounter.textContent = 'SCIVOLONI 0';
+    distance.textContent = `${gameText('map')} 01`;
+    deathCounter.textContent = gameText('fallCounter', 0);
     status.textContent = '!';
     draw();
   }
@@ -354,23 +471,25 @@ document.addEventListener('DOMContentLoaded', () => {
     overlay.hidden = true;
     updateTouchControls();
     showStoryLine('outro');
-    hudStatus.textContent = 'Hai trovato una Irene';
-    status.textContent = 'Quando sei nel mezzo di una bella storia...';
+    hudStatus.textContent = gameText('foundIrene');
+    status.textContent = gameText('middleOfStory');
     draw();
   }
 
   function showStoryLine(section) {
-    const lines = story[section];
+    const lines = gameCopy[language].story[section];
     dialogue.hidden = false;
     dialogueLabel.textContent = section === 'intro'
-      ? 'FIRST LEVEL'
-      : section === 'secondOutro' ? 'PIÙ LONTANO, INSIEME' : 'ALLA FINE DELLA GIORNATA';
+      ? gameText('introLabel')
+      : section === 'secondOutro' ? gameText('secondOutroLabel') : gameText('outroLabel');
     dialogueText.textContent = lines[storyIndex];
-    const sectionLabel = section === 'secondOutro' ? 'second outro' : section;
+    const sectionLabel = section === 'intro'
+      ? gameText('introProgress')
+      : section === 'secondOutro' ? gameText('secondOutroProgress') : gameText('outroProgress');
     dialogueProgress.textContent = `${storyIndex + 1} / ${lines.length} · ${sectionLabel}`;
     dialogueAdvance.textContent = storyIndex === lines.length - 1
-      ? section === 'intro' ? 'Inizia gioco' : section === 'secondOutro' ? 'Continua la passeggiata' : 'Completa storia'
-      : 'Premi un tasto';
+      ? section === 'intro' ? gameText('startGame') : section === 'secondOutro' ? gameText('continueWalk') : gameText('finishStory')
+      : gameText('advance');
   }
 
   function advanceStory() {
@@ -382,7 +501,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (section !== 'intro' && section !== 'outro' && section !== 'secondOutro') return;
 
     storyIndex += 1;
-    if (storyIndex < story[section].length) {
+    if (storyIndex < gameCopy[language].story[section].length) {
       showStoryLine(section);
       return;
     }
@@ -391,7 +510,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (section === 'intro') {
       phase = 'playing';
       updateTouchControls();
-      status.textContent = 'Muoviti con A/D o le frecce direzionali; salta con W, ↑, o Spazio.';
+      status.textContent = gameText('controlsHint');
       canvas.focus({ preventScroll: true });
       lastFrameTime = 0;
       animationFrame = window.requestAnimationFrame(frame);
@@ -406,7 +525,7 @@ document.addEventListener('DOMContentLoaded', () => {
       player.vx = 2.35;
       player.facing = 1;
       girl.facing = 1;
-      status.textContent = '... che ormai è giunta al termine...';
+      status.textContent = gameText('storyEnding');
     } else {
       phase = 'sunset-final';
       exitStartTime = null;
@@ -429,20 +548,22 @@ document.addEventListener('DOMContentLoaded', () => {
   function finishSunset() {
     stopMusic();
     phase = 'complete';
+    completedEnding = 'sunset';
     updateTouchControls();
     result.textContent = '<3 THE END <3';
     overlay.hidden = false;
-    status.textContent = '... è tempo di cominciare di nuove e più belle!';
+    status.textContent = gameText('newBeginning');
     continueButton.focus({ preventScroll: true });
   }
 
   function finishTimeMachineEnding() {
     stopMusic();
     phase = 'complete';
+    completedEnding = 'timeMachine';
     updateTouchControls();
-    result.textContent = 'Finale 3 - VIAGGIO NEL TEMPO!';
+    result.textContent = gameText('timeMachineEnding');
     overlay.hidden = false;
-    status.textContent = 'E la storia continua altrove...';
+    status.textContent = gameText('storyContinues');
     continueButton.focus({ preventScroll: true });
   }
 
@@ -452,14 +573,15 @@ document.addEventListener('DOMContentLoaded', () => {
     player.vx = 0;
     player.vy = 0;
     phase = 'complete';
+    completedEnding = 'alone';
     updateTouchControls();
     keys.clear();
     touchControls.clear();
     dialogue.hidden = true;
     touchControlsPanel.hidden = true;
-    result.textContent = 'Finale 2 - Marco sei solo';
+    result.textContent = gameText('aloneEnding');
     overlay.hidden = false;
-    status.textContent = 'Hai lasciato Irene indietro.';
+    status.textContent = gameText('leftIrene');
     draw();
     continueButton.focus({ preventScroll: true });
   }
@@ -478,9 +600,9 @@ document.addEventListener('DOMContentLoaded', () => {
     keys.clear();
     touchControls.clear();
     jumpRequested = false;
-    status.textContent = deathCount >= deathMessages.length
-      ? 'Niente più buche, ora non hai scuse!'
-      : 'Di nuovo in pista. Ritenta!';
+    status.textContent = deathCount >= gameCopy[language].deathMessages.length
+      ? gameText('noMoreHoles')
+      : gameText('retry');
     lastFrameTime = 0;
     canvas.focus({ preventScroll: true });
     animationFrame = window.requestAnimationFrame(frame);
@@ -488,8 +610,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function showFallDialogue() {
     deathCount += 1;
-    deathCounter.textContent = `SCIVOLONI ${deathCount}`;
-    if (deathCount === deathMessages.length) {
+    deathCounter.textContent = gameText('fallCounter', deathCount);
+    if (deathCount === gameCopy[language].deathMessages.length) {
       platforms.push(
         { x: 155, y: 210, width: 105, height: 30 },
         { x: 415, y: 210, width: 115, height: 30 },
@@ -504,15 +626,19 @@ document.addEventListener('DOMContentLoaded', () => {
     touchControls.clear();
     jumpRequested = false;
     dialogue.hidden = false;
-    const messageIndex = Math.min(deathCount - 1, deathMessages.length - 1);
-    dialogueLabel.textContent = `SCIVOLONI ${deathCount}`;
-    dialogueText.textContent = deathMessages[messageIndex];
-    dialogueProgress.textContent = `SCIVOLONI ${deathCount}`;
-    dialogueAdvance.textContent = 'Riprova';
-    dialogueAdvance.focus({ preventScroll: true });
-    status.textContent = deathCount === deathMessages.length
-      ? `Scivolo ${deathCount}. I crateri sono riempiti ora.`
-      : `Scivolo ${deathCount}. Premi un tasto per riprovare.`;
+    renderFallDialogue(true);
+  }
+
+  function renderFallDialogue(focusAdvance = false) {
+    const messageIndex = Math.min(deathCount - 1, gameCopy[language].deathMessages.length - 1);
+    dialogueLabel.textContent = gameText('fallCounter', deathCount);
+    dialogueText.textContent = gameCopy[language].deathMessages[messageIndex];
+    dialogueProgress.textContent = gameText('fallCounter', deathCount);
+    dialogueAdvance.textContent = gameText('retryButton');
+    if (focusAdvance) dialogueAdvance.focus({ preventScroll: true });
+    status.textContent = deathCount === gameCopy[language].deathMessages.length
+      ? gameText('filledCraterStatus', deathCount)
+      : gameText('retryStatus', deathCount);
   }
 
   function drawRoads() {
@@ -653,7 +779,7 @@ document.addEventListener('DOMContentLoaded', () => {
       timeMachineRevealTime ??= performance.now();
     }
     const mapNumber = player.x < 400 ? 1 : player.x < 860 ? 2 : 3;
-    distance.textContent = `MAP ${String(mapNumber).padStart(2, '0')}`;
+    distance.textContent = `${gameText('map')} ${String(mapNumber).padStart(2, '0')}`;
     if (timeMachineRevealTime !== null &&
         intersects({ x: player.x, y: player.y, ...playerSize }, { x: timeMachineX, y: 175, width: 22, height: 30 })) {
       timeMachineEndingStartTime = performance.now();
@@ -664,8 +790,8 @@ document.addEventListener('DOMContentLoaded', () => {
       player.vy = 0;
       keys.clear();
       touchControls.clear();
-      status.textContent = 'Il TARDIS si sta attivando...';
-      hudStatus.textContent = 'VIAGGIO NEL TEMPO';
+      status.textContent = gameText('timeMachineActivating');
+      hudStatus.textContent = gameText('timeTravel');
       return;
     }
     const goalArea = { x: girl.x - 10, y: girl.y - 8, width: girl.width + 20, height: girl.height + 16 };
@@ -1103,11 +1229,52 @@ document.addEventListener('DOMContentLoaded', () => {
   });
   dialogueAdvance.addEventListener('click', advanceStory);
   continueButton.addEventListener('click', () => dialog.close());
-
   dialog.addEventListener('cancel', event => {
     if (phase !== 'complete') event.preventDefault();
   });
   dialog.addEventListener('close', end);
+  window.addEventListener('mim:language-change', event => {
+    language = event.detail.language === 'en' ? 'en' : 'it';
+    musicToggle.textContent = musicEnabled ? gameText('musicOn') : gameText('musicOff');
+    musicStatus.textContent = !musicEnabled
+      ? gameText('musicDisabled')
+      : musicPlaying ? gameText('musicActive')
+        : audioContext ? gameText('musicResume') : '';
+    distance.textContent = `${gameText('map')} ${String(
+      player.x < 400 ? 1 : player.x < 860 ? 2 : 3
+    ).padStart(2, '0')}`;
+    deathCounter.textContent = gameText('fallCounter', deathCount);
+
+    if (phase === 'intro' || phase === 'outro' || phase === 'secondOutro') {
+      showStoryLine(phase);
+      hudStatus.textContent = phase === 'outro' || phase === 'secondOutro'
+        ? gameText('foundIrene')
+        : '';
+      status.textContent = phase === 'intro' ? '!' : gameText('middleOfStory');
+    } else if (phase === 'fall') {
+      renderFallDialogue();
+    } else if (phase === 'playing') {
+      status.textContent = gameText('controlsHint');
+    } else if (phase === 'sunset') {
+      status.textContent = gameText('storyEnding');
+    } else if (phase === 'sunset-final') {
+      status.textContent = gameText('newBeginning');
+    } else if (phase === 'time-machine-ending') {
+      status.textContent = gameText('timeMachineActivating');
+      hudStatus.textContent = gameText('timeTravel');
+    } else if (phase === 'complete') {
+      if (completedEnding === 'sunset') {
+        result.textContent = '<3 THE END <3';
+        status.textContent = gameText('newBeginning');
+      } else if (completedEnding === 'timeMachine') {
+        result.textContent = gameText('timeMachineEnding');
+        status.textContent = gameText('storyContinues');
+      } else if (completedEnding === 'alone') {
+        result.textContent = gameText('aloneEnding');
+        status.textContent = gameText('leftIrene');
+      }
+    }
+  });
   window.addEventListener('mim:game-open', start);
   setMusicEnabled(true);
 });

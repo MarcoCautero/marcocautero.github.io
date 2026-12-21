@@ -402,6 +402,24 @@ input:focus-visible,
   color: #fff;
 }
 
+.language-toggle {
+  flex: 0 0 auto;
+  padding: 0.4rem 0.7rem;
+  border: 1px solid rgba(224, 240, 208, 0.62);
+  border-radius: 999px;
+  background: rgba(48, 0, 2, 0.35);
+  color: var(--mint);
+  cursor: pointer;
+  font: 700 0.76rem/1.2 Georgia, "Times New Roman", serif;
+  white-space: nowrap;
+}
+
+.language-toggle:hover {
+  border-color: var(--mint);
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+
 .home-button {
   min-width: max-content;
 }
@@ -733,6 +751,12 @@ input:focus-visible,
   color: #d7fbff;
 }
 
+.arcade-mode .language-toggle {
+  border-color: rgba(0, 234, 255, 0.62);
+  background: #091722;
+  color: #b6faff;
+}
+
 .arcade-mode .brand-mark {
   background: transparent;
   box-shadow: none;
@@ -789,6 +813,12 @@ input:focus-visible,
   align-items: flex-start;
   justify-content: space-between;
   gap: 1rem;
+}
+
+.platformer-language-toggle {
+  border-color: #00eaff;
+  background: #091722;
+  color: #b6faff;
 }
 
 .platformer-dialog h1 {
@@ -1291,6 +1321,10 @@ input:focus-visible,
   .platformer-heading {
     flex-direction: column;
     gap: 0.35rem;
+  }
+
+  .platformer-language-toggle {
+    align-self: flex-end;
   }
 
   .platformer-hud {
