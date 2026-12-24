@@ -46,6 +46,7 @@ document.addEventListener('DOMContentLoaded', () => {
     contactTitle: 'Contact us',
     contactLead: 'Please RSVP. For questions or requests, leave us a message.',
     contactFormTitle: 'Send a message',
+    contactName: 'Your name',
     contactEmail: 'Your email address',
     contactMessage: 'Message',
     contactSubmit: 'Send message',

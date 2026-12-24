@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#fff0c8">
   <title data-i18n="documentTitle">MIM — Ottobre 2027</title>
   <link rel="stylesheet" href="style/style.css?v=46">
-  <script src="src/script.js?v=23" defer></script>
+  <script src="src/script.js?v=24" defer></script>
   <script src="src/platformer.js?v=50" defer></script>
 </head>
 <body>
@@ -121,6 +121,10 @@
             <form class="contact-form" id="contact-form" action="https://formspree.io/f/xkjrlpre" method="POST" target="_self">
               <input type="hidden" name="_subject" value="New message from the MIM website">
               <input class="contact-honeypot" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+              <div class="contact-field">
+                <label for="contact-name" data-i18n="contactName">Il tuo nome</label>
+                <input id="contact-name" name="name" type="text" autocomplete="name" maxlength="120" required>
+              </div>
               <div class="contact-field">
                 <label for="contact-email" data-i18n="contactEmail">Il tuo indirizzo email</label>
                 <input id="contact-email" name="email" type="email" autocomplete="email" maxlength="254" required>
